@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mind Coach | Mental Health Self-Assessment Platform</title>
+  <meta name="description" content="Mind Coach is a professional mental health platform for self-assessment, AI-guided insights, and progress tracking for stress, anxiety, depression, and sleep.">
+  <meta name="theme-color" content="#020617">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Lato:wght@400;700&family=Nunito:wght@400;600;700&family=Rubik:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root { color-scheme: dark; }
+    body { transition: background-color .25s ease, color .25s ease; }
+    .fade-up { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-up.show { opacity: 1; transform: translateY(0); }
+    .orb { width: 150px; height: 150px; border-radius: 9999px; background: radial-gradient(circle at 30% 30%, #a5f3fc, #0e7490 68%); transition: transform 4s ease-in-out; }
+    .orb.expand { transform: scale(1.32); }
+    .q-enter { animation: qin .35s ease both; }
+    @keyframes qin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    [dir="rtl"] .ltr-only { direction: ltr; }
+    .font-system { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .font-manrope { font-family: Manrope, ui-sans-serif, system-ui, sans-serif; }
+    .font-inter { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    .font-poppins { font-family: Poppins, ui-sans-serif, system-ui, sans-serif; }
+    .font-lato { font-family: Lato, ui-sans-serif, system-ui, sans-serif; }
+    .font-nunito { font-family: Nunito, ui-sans-serif, system-ui, sans-serif; }
+    .font-rubik { font-family: Rubik, ui-sans-serif, system-ui, sans-serif; }
+    .font-source3 { font-family: "Source Sans 3", ui-sans-serif, system-ui, sans-serif; }
+    .font-ibmplex { font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; }
+    .font-serif { font-family: Georgia, Cambria, "Times New Roman", serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    body.theme-light { background-color: #f1f5f9 !important; color: #0f172a !important; }
+    body.theme-light header { background: rgba(241, 245, 249, 0.95) !important; border-color: rgba(15, 23, 42, 0.2) !important; }
+    body.theme-light [class*="bg-slate-"] { background-color: rgba(255, 255, 255, 0.92) !important; }
+    body.theme-light [class*="text-slate-"] { color: #1e293b !important; }
+    body.theme-light [class*="border-white"] { border-color: rgba(15, 23, 42, 0.2) !important; }
+    body.theme-light .hero-overlay { background: linear-gradient(to right, rgba(248, 250, 252, 0.8), rgba(248, 250, 252, 0.55), rgba(248, 250, 252, 0.35)) !important; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased font-manrope">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/85 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="#top" class="flex items-center gap-2 text-lg font-semibold"><span>Ψ</span><span>Mind Coach</span></a>
+      <div class="flex items-center gap-3">
+        <select id="lang-select" class="rounded-md border border-white/20 bg-slate-900 px-2 py-1.5 text-sm">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+          <option value="ar">AR</option>
+          <option value="darija">DARIJA</option>
+        </select>
+        <button id="menu-btn" class="flex items-center gap-2 rounded-md border border-white/20 px-3 py-1.5 text-sm">
+          <span class="text-base">☰</span>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="top-nav" class="mx-auto hidden max-w-6xl px-5 pb-4 text-sm">
+      <div class="rounded-xl border border-white/10 bg-slate-900/95 p-4">
+        <nav class="grid gap-2 md:grid-cols-3">
+          <a class="rounded-md px-3 py-2 hover:bg-white/10" href="#assessment" data-i18n="nav.assessment"></a>
+          <a class="rounded-md px-3 py-2 hover:bg-white/10" href="#schema-test" data-i18n="nav.schemas"></a>
+          <a class="rounded-md px-3 py-2 hover:bg-white/10" href="#dashboard" data-i18n="nav.dashboard"></a>
+          <a class="rounded-md px-3 py-2 hover:bg-white/10" href="#methods" data-i18n="nav.methods"></a>
+          <a class="rounded-md px-3 py-2 hover:bg-white/10" href="#breathing" data-i18n="nav.breathing"></a>
+          <a class="rounded-md px-3 py-2 hover:bg-white/10" href="#sleep" data-i18n="nav.sleep"></a>
+          <a class="rounded-md px-3 py-2 hover:bg-white/10" href="#references" data-i18n="nav.references"></a>
+        </nav>
+
+        <div class="mt-4 rounded-lg border border-white/10 bg-slate-950/70 p-4">
+          <h3 class="flex items-center gap-2 text-sm font-semibold text-cyan-200">
+            <span>⚙</span>
+            <span data-i18n="settings.title"></span>
+          </h3>
+          <p class="mt-1 text-xs text-slate-300" data-i18n="settings.subtitle"></p>
+          <div class="mt-3 grid gap-3 md:grid-cols-3">
+            <label class="text-xs text-slate-300">
+              <span data-i18n="settings.theme"></span>
+              <select id="theme-select" class="mt-1 w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-sm">
+                <option value="dark" data-i18n="settings.dark"></option>
+                <option value="light" data-i18n="settings.light"></option>
+              </select>
+            </label>
+            <label class="text-xs text-slate-300">
+              <span data-i18n="settings.font"></span>
+              <select id="font-select" class="mt-1 w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-sm">
+                <option value="manrope">Manrope</option>
+                <option value="inter">Inter</option>
+                <option value="poppins">Poppins</option>
+                <option value="lato">Lato</option>
+                <option value="nunito">Nunito</option>
+                <option value="rubik">Rubik</option>
+                <option value="source3">Source Sans 3</option>
+                <option value="ibmplex">IBM Plex Sans</option>
+                <option value="system">System</option>
+                <option value="serif">Serif</option>
+                <option value="mono">Mono</option>
+                <option value="custom" data-i18n="settings.custom"></option>
+              </select>
+            </label>
+            <label class="text-xs text-slate-300">
+              <span data-i18n="settings.customHint"></span>
+              <input id="custom-font" class="mt-1 w-full rounded-md border border-white/20 bg-slate-950 px-3 py-2 text-sm" placeholder="Poppins, Arial, sans-serif">
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-20">
+    <section class="relative min-h-[90vh] overflow-hidden">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1493836512294-502baa1986e2?auto=format&fit=crop&w=1800&q=80" alt="Calm lake with mountains" class="absolute inset-0 h-full w-full object-cover">
+      <div class="hero-overlay absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-900/35"></div>
+      <div class="relative mx-auto flex min-h-[90vh] max-w-6xl items-center px-5 py-10">
+        <div class="fade-up">
+          <p class="text-xs uppercase tracking-[0.2em] text-cyan-300">Mind Coach</p>
+          <h1 class="mt-4 text-4xl font-semibold leading-tight md:text-5xl" data-i18n="hero.title"></h1>
+          <p class="mt-4 max-w-xl text-slate-200" data-i18n="hero.subtitle"></p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#assessment" class="rounded-md bg-cyan-400 px-5 py-2.5 font-medium text-slate-950" data-i18n="hero.ctaStart"></a>
+            <a href="#methods" class="rounded-md border border-white/30 px-5 py-2.5" data-i18n="hero.ctaMethods"></a>
+          </div>
+          <p class="mt-6 rounded-md border border-amber-300/35 bg-amber-500/10 p-3 text-sm text-amber-100" data-i18n="global.safety"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assessment" class="fade-up mx-auto max-w-6xl px-5 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-semibold" data-i18n="assessment.title"></h2>
+          <p class="mt-2 text-slate-300" data-i18n="assessment.subtitle"></p>
+        </div>
+        <label class="text-sm text-slate-300"><span data-i18n="assessment.mode"></span>
+          <select id="analysis-mode" class="ml-2 rounded-md border border-white/20 bg-slate-900 px-3 py-1.5">
+            <option value="quick" data-i18n="assessment.quick"></option>
+            <option value="detailed" data-i18n="assessment.detailed"></option>
+            <option value="comparative" data-i18n="assessment.comparative"></option>
+          </select>
+        </label>
+      </div>
+
+      <form id="assessment-form" class="mt-8 rounded-xl border border-white/10 bg-slate-900/60 p-5">
+        <div id="questions" class="space-y-4"></div>
+        <div class="mt-8 flex gap-3">
+          <button type="submit" class="rounded-md bg-cyan-400 px-5 py-2.5 font-semibold text-slate-950" data-i18n="assessment.submit"></button>
+          <button id="reset-assessment" type="button" class="rounded-md border border-white/25 px-5 py-2.5" data-i18n="assessment.reset"></button>
+        </div>
+      </form>
+    </section>
+
+    <section id="schema-test" class="fade-up mx-auto max-w-6xl px-5 pb-16">
+      <h2 class="text-3xl font-semibold" data-i18n="schemas.title"></h2>
+      <p class="mt-2 text-slate-300" data-i18n="schemas.subtitle"></p>
+      <form id="schema-form" class="mt-6 rounded-xl border border-white/10 bg-slate-900/60 p-5">
+        <div id="schema-questions" class="space-y-4"></div>
+        <div class="mt-6 flex gap-3">
+          <button type="submit" class="rounded-md bg-cyan-400 px-5 py-2.5 font-semibold text-slate-950" data-i18n="schemas.submit"></button>
+          <button id="schema-reset" type="button" class="rounded-md border border-white/25 px-5 py-2.5" data-i18n="schemas.reset"></button>
+        </div>
+      </form>
+
+      <div id="schema-results" class="mt-5 hidden rounded-xl border border-cyan-300/30 bg-cyan-500/5 p-5">
+        <h3 class="text-xl font-semibold text-cyan-200" data-i18n="schemas.resultTitle"></h3>
+        <p id="schema-empathy" class="mt-2 rounded-md border border-white/10 bg-slate-950/60 p-3 text-sm text-slate-100"></p>
+        <p id="schema-summary" class="mt-2 text-slate-100"></p>
+        <p id="schema-profile" class="mt-3 text-sm text-slate-200"></p>
+        <h4 id="schema-top3-title" class="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200"></h4>
+        <div id="schema-top3" class="mt-2 grid gap-2 md:grid-cols-3"></div>
+        <div id="schema-bars" class="mt-4 space-y-3"></div>
+        <p id="schema-cause" class="mt-4 text-slate-200"></p>
+        <h4 id="schema-cause-title" class="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200"></h4>
+        <ul id="schema-cause-list" class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-100"></ul>
+        <h4 id="schema-loop-title" class="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200"></h4>
+        <p id="schema-loop" class="mt-2 text-sm text-slate-200"></p>
+        <h4 id="schema-solution-title" class="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200"></h4>
+        <ol id="schema-solution-list" class="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-100"></ol>
+        <p id="schema-now-action" class="mt-3 rounded-md border border-cyan-300/30 bg-cyan-500/10 p-3 text-sm text-cyan-100"></p>
+        <h4 id="schema-triggers-title" class="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200"></h4>
+        <ul id="schema-triggers" class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-100"></ul>
+        <h4 id="schema-impact-title" class="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200"></h4>
+        <ul id="schema-impact" class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-100"></ul>
+        <h4 id="schema-month-title" class="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200"></h4>
+        <ol id="schema-month-plan" class="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-100"></ol>
+        <h4 id="schema-reco-title" class="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200"></h4>
+        <ul id="schema-reco" class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-100"></ul>
+        <p id="schema-comfort" class="mt-3 rounded-md border border-emerald-300/30 bg-emerald-500/10 p-3 text-sm text-emerald-100"></p>
+        <ul id="schema-plan" class="mt-3 list-disc space-y-1 pl-5 text-slate-100"></ul>
+        <p class="mt-4 text-xs text-slate-400" data-i18n="schemas.ethic"></p>
+      </div>
+    </section>
+
+    <section id="dashboard" class="fade-up border-y border-white/10 bg-slate-900/40 py-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-semibold" data-i18n="dashboard.title"></h2>
+        <p id="result-summary" class="mt-3 text-slate-200"></p>
+        <div id="score-bars" class="mt-6 space-y-3"></div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div class="rounded-xl border border-white/10 bg-slate-950/65 p-4">
+            <h3 class="font-semibold" data-i18n="dashboard.aiTitle"></h3>
+            <p id="ai-insight" class="mt-2 text-sm text-slate-200"></p>
+            <ul id="action-plan" class="mt-4 list-disc space-y-1 pl-5 text-sm"></ul>
+            <div id="clinical-report" class="mt-5 rounded-lg border border-cyan-300/25 bg-cyan-500/5 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 id="report-title" class="text-sm font-semibold text-cyan-200" data-i18n="dashboard.reportTitle"></h4>
+                <span id="report-risk-badge" class="rounded-full border border-white/20 px-2 py-1 text-xs"></span>
+              </div>
+              <p id="report-priority" class="mt-3 text-sm text-slate-100"></p>
+              <p id="report-impression" class="mt-2 text-sm text-slate-200"></p>
+              <p id="report-explain" class="mt-2 text-sm text-slate-300"></p>
+              <ul id="report-markers" class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-100"></ul>
+              <p id="report-ethic" class="mt-3 border-t border-white/10 pt-3 text-xs text-slate-400" data-i18n="dashboard.reportEthic"></p>
+            </div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-slate-950/65 p-4">
+            <h3 class="font-semibold" data-i18n="dashboard.history"></h3>
+            <div id="history-chart" class="mt-3 space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="methods" class="fade-up mx-auto max-w-6xl px-5 py-16">
+      <h2 class="text-3xl font-semibold" data-i18n="methods.title"></h2>
+      <p class="mt-2 text-slate-300" data-i18n="methods.subtitle"></p>
+      <div class="mt-6 grid gap-4 md:grid-cols-4">
+        <button class="method-tab rounded-md border border-white/20 px-3 py-2" data-key="stress" data-i18n="common.stress"></button>
+        <button class="method-tab rounded-md border border-white/20 px-3 py-2" data-key="anxiety" data-i18n="common.anxiety"></button>
+        <button class="method-tab rounded-md border border-white/20 px-3 py-2" data-key="depression" data-i18n="common.depression"></button>
+        <button class="method-tab rounded-md border border-white/20 px-3 py-2" data-key="sleep" data-i18n="common.sleep"></button>
+      </div>
+      <div class="mt-4 rounded-xl border border-white/10 bg-slate-900/55 p-5">
+        <h3 id="method-title" class="text-xl font-semibold"></h3>
+        <p id="method-intro" class="mt-2 text-slate-300"></p>
+        <ul id="method-steps" class="mt-4 list-disc space-y-2 pl-5"></ul>
+        <h4 class="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-cyan-200" data-i18n="methods.howTitle"></h4>
+        <ol id="method-how" class="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-100"></ol>
+        <p id="method-note" class="mt-4 rounded-md border border-cyan-300/30 bg-cyan-500/10 p-3 text-sm text-cyan-100"></p>
+      </div>
+    </section>
+
+    <section id="breathing" class="fade-up border-y border-white/10 bg-slate-900/40 py-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-semibold" data-i18n="breathing.title"></h2>
+        <p class="mt-2 text-slate-300" data-i18n="breathing.subtitle"></p>
+        <div class="mt-7 flex flex-col items-center rounded-xl border border-white/10 bg-slate-950/60 p-8">
+          <div id="breath-orb" class="orb"></div>
+          <p id="breath-phase" class="mt-5 text-xl font-semibold"></p>
+          <p id="breath-count" class="mt-1 text-slate-300"></p>
+          <div class="mt-4 flex gap-3">
+            <button id="start-breath" class="rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950" data-i18n="breathing.start"></button>
+            <button id="stop-breath" class="rounded-md border border-white/25 px-4 py-2" data-i18n="breathing.stop"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sleep" class="fade-up mx-auto max-w-6xl px-5 py-16">
+      <h2 class="text-3xl font-semibold" data-i18n="sleep.title"></h2>
+      <p class="mt-2 text-slate-300" data-i18n="sleep.subtitle"></p>
+      <div class="mt-6 rounded-xl border border-white/10 bg-slate-900/55 p-5">
+        <ul id="sleep-list" class="space-y-3"></ul>
+        <div class="mt-5 flex items-center justify-between gap-4">
+          <p id="sleep-progress" class="text-slate-200"></p>
+          <button id="clear-sleep" class="rounded-md border border-white/25 px-4 py-2 text-sm" data-i18n="sleep.clear"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="references" class="fade-up border-t border-white/10 bg-slate-900/40 py-16">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-semibold" data-i18n="references.title"></h2>
+        <p class="mt-2 text-slate-300" data-i18n="references.subtitle"></p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-100">
+          <li>Kroenke K, Spitzer RL, Williams JBW. PHQ-9 (2001).</li>
+          <li>Spitzer RL, Kroenke K, Williams JBW, Lowe B. GAD-7 (2006).</li>
+          <li>Bastien CH, Vallieres A, Morin CM. Insomnia Severity Index (2001).</li>
+          <li>NICE Guidelines for Depression and Anxiety (latest updates).</li>
+          <li>APA Clinical Practice Guideline for Depression Treatment.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 text-center text-sm text-slate-400">
+    <p data-i18n="global.disclaimer"></p>
+  </footer>
+
+  <script>
+    const i18n = {
+      fr: {
+        nav: { assessment: "Auto-test", schemas: "Schemas", dashboard: "Resultats", methods: "Methodes", breathing: "Respiration", sleep: "Sommeil", references: "References" },
+        hero: { title: "Plateforme professionnelle de coaching mental basee sur la psychologie.", subtitle: "Evalue rapidement stress, anxiete, depression et sommeil, puis applique un plan d'action concret et suivable.", ctaStart: "Commencer le test", ctaMethods: "Voir les methodes" },
+        settings: { title: "Personnalisation", subtitle: "Choisis le theme et la police de lecture.", theme: "Theme", dark: "Sombre", light: "Clair", font: "Police", custom: "Police perso", customHint: "Police libre (optionnel)" },
+        assessment: { title: "Auto-evaluation psychologique", subtitle: "Questionnaire inspire des echelles PHQ-9, GAD-7, ISI et techniques de stress management. 13 questions aleatoires s'affichent a chaque nouveau test.", mode: "Mode", quick: "Rapide", detailed: "Detaille", comparative: "Comparatif", submit: "Analyser", reset: "Reinitialiser" },
+        schemas: { title: "Test des schemas emotionnels", subtitle: "Ce test explore des schemas psychologiques repetitifs (abandon, rejet, inferiorite, perfectionnisme).", submit: "Analyser mes schemas", reset: "Nouveau test", resultTitle: "Analyse des schemas", ethic: "Resultat indicatif et non diagnostique. Les causes proposees sont des hypotheses cliniques a confirmer en therapie." },
+        dashboard: { title: "Dashboard clinique simplifie", aiTitle: "Analyse personnalisee", history: "Progression", reportTitle: "Lecture clinique detaillee", reportEthic: "Lecture psychologique de depistage uniquement. Ce resultat n'est pas un diagnostic medical." },
+        methods: { title: "Methodes d'amelioration", subtitle: "Approche CBT-style, pratique et non-jugeante.", howTitle: "Comment les appliquer concretement" },
+        breathing: { title: "Respiration guidee 4-4-6", subtitle: "Inspire 4s, bloque 4s, expire 6s pour calmer le systeme nerveux.", start: "Demarrer", stop: "Arreter", ready: "Pret", cycles: "cycle(s)", phases: ["Inspire", "Bloque", "Expire"] },
+        sleep: { title: "Checklist sommeil", subtitle: "Coche les routines du soir. Sauvegarde locale automatique.", clear: "Effacer", done: "complete" },
+        references: { title: "References scientifiques", subtitle: "Ce produit n'est pas un diagnostic medical. Utilisation de depistage et d'education." },
+        common: { stress: "Stress", anxiety: "Anxiete", depression: "Depression", sleep: "Sommeil", low: "faible", moderate: "modere", high: "eleve", severe: "tres eleve" },
+        global: { safety: "Alerte securite: si tu ressens une detresse severe ou des idees suicidaires, contacte immediatement un professionnel ou les urgences de ton pays.", disclaimer: "Mind Coach est un outil educatif et d'orientation, pas un outil de diagnostic medical." },
+        scale: ["Jamais", "Parfois", "Souvent", "Presque toujours"]
+      },
+      en: {
+        nav: { assessment: "Self-test", schemas: "Schemas", dashboard: "Results", methods: "Methods", breathing: "Breathing", sleep: "Sleep", references: "References" },
+        hero: { title: "Professional mental health platform grounded in psychology.", subtitle: "Quickly assess stress, anxiety, depression, and sleep, then follow a practical personalized action plan.", ctaStart: "Start test", ctaMethods: "View methods" },
+        settings: { title: "Personalization", subtitle: "Choose theme and reading font.", theme: "Theme", dark: "Dark", light: "Light", font: "Font", custom: "Custom font", customHint: "Any font family (optional)" },
+        assessment: { title: "Psychological self-assessment", subtitle: "Questionnaire inspired by PHQ-9, GAD-7, ISI and evidence-based stress management. 13 random questions are shown each new test.", mode: "Mode", quick: "Quick", detailed: "Detailed", comparative: "Comparative", submit: "Analyze", reset: "Reset" },
+        schemas: { title: "Emotional schema test", subtitle: "This test screens recurring psychological schemas (abandonment, rejection, inferiority, perfectionism).", submit: "Analyze my schemas", reset: "New test", resultTitle: "Schema analysis", ethic: "Indicative result only, not a diagnosis. Suggested causes are clinical hypotheses to discuss with a therapist." },
+        dashboard: { title: "Clinical-style dashboard", aiTitle: "Personalized analysis", history: "Progress", reportTitle: "Detailed clinical readout", reportEthic: "Psychological screening interpretation only. This is not a medical diagnosis." },
+        methods: { title: "Improvement methods", subtitle: "CBT-style, practical and non-judgmental.", howTitle: "How to apply them in practice" },
+        breathing: { title: "Guided breathing 4-4-6", subtitle: "Inhale 4s, hold 4s, exhale 6s to calm your nervous system.", start: "Start", stop: "Stop", ready: "Ready", cycles: "cycle(s)", phases: ["Inhale", "Hold", "Exhale"] },
+        sleep: { title: "Sleep checklist", subtitle: "Mark your evening routine. Automatic local save.", clear: "Clear", done: "completed" },
+        references: { title: "Scientific references", subtitle: "This platform is not a medical diagnosis tool. It is for screening guidance and education." },
+        common: { stress: "Stress", anxiety: "Anxiety", depression: "Depression", sleep: "Sleep", low: "low", moderate: "moderate", high: "high", severe: "very high" },
+        global: { safety: "Safety notice: if you feel severe distress or suicidal thoughts, contact a professional or emergency services immediately.", disclaimer: "Mind Coach is an educational and guidance tool, not a medical diagnosis tool." },
+        scale: ["Never", "Sometimes", "Often", "Almost always"]
+      },
+      ar: {
+        nav: { assessment: "اختبار ذاتي", schemas: "المخططات", dashboard: "النتائج", methods: "الطرق", breathing: "التنفس", sleep: "النوم", references: "المراجع" },
+        hero: { title: "منصة احترافية للصحة النفسية مبنية على اسس علم النفس.", subtitle: "قيم التوتر والقلق والاكتئاب والنوم بسرعة ثم اتبع خطة عملية شخصية.", ctaStart: "ابدأ الاختبار", ctaMethods: "عرض الطرق" },
+        settings: { title: "تخصيص الواجهة", subtitle: "اختر الثيم والخط المناسب للقراءة.", theme: "الثيم", dark: "داكن", light: "فاتح", font: "الخط", custom: "خط مخصص", customHint: "اكتب عائلة خط (اختياري)" },
+        assessment: { title: "تقييم نفسي ذاتي", subtitle: "استبيان مستوحى من PHQ-9 وGAD-7 وISI وتقنيات ادارة التوتر. يظهر 13 سؤالا عشوائيا في كل اختبار جديد.", mode: "الوضع", quick: "سريع", detailed: "مفصل", comparative: "مقارن", submit: "تحليل", reset: "اعادة" },
+        schemas: { title: "اختبار المخططات العاطفية", subtitle: "هذا الاختبار يفحص مخططات نفسية متكررة مثل الهجر والرفض والدونية والكمالية.", submit: "تحليل مخططاتي", reset: "اختبار جديد", resultTitle: "تحليل المخططات", ethic: "النتيجة توجيهية وليست تشخيصا طبيا. الاسباب المقترحة فرضيات تحتاج تقييما مهنيا." },
+        dashboard: { title: "لوحة نتائج", aiTitle: "تحليل شخصي", history: "التقدم", reportTitle: "قراءة سريرية مفصلة", reportEthic: "هذه قراءة نفسية للتوجيه فقط وليست تشخيصا طبيا." },
+        methods: { title: "طرق التحسن", subtitle: "نهج عملي على نمط العلاج المعرفي السلوكي بدون احكام.", howTitle: "كيفية التطبيق بشكل عملي" },
+        breathing: { title: "تنفس موجه 4-4-6", subtitle: "شهيق 4 ثوان، حبس 4 ثوان، زفير 6 ثوان لتهدئة الجهاز العصبي.", start: "ابدأ", stop: "ايقاف", ready: "جاهز", cycles: "دورة", phases: ["شهيق", "حبس", "زفير"] },
+        sleep: { title: "قائمة النوم", subtitle: "حدد روتين المساء. حفظ محلي تلقائي.", clear: "مسح", done: "مكتمل" },
+        references: { title: "مراجع علمية", subtitle: "المنصة ليست اداة تشخيص طبي، بل اداة توجيه وتثقيف." },
+        common: { stress: "الضغط", anxiety: "القلق", depression: "الاكتئاب", sleep: "النوم", low: "منخفض", moderate: "متوسط", high: "مرتفع", severe: "مرتفع جدا" },
+        global: { safety: "تنبيه امان: اذا شعرت بضيق شديد او افكار انتحارية فاتصل فورا باخصائي او بخدمات الطوارئ.", disclaimer: "Mind Coach اداة تثقيف وتوجيه وليست اداة تشخيص طبي." },
+        scale: ["ابدا", "احيانا", "غالبا", "تقريبا دائما"]
+      },
+      darija: {
+        nav: { assessment: "تيست ذاتي", schemas: "المخططات", dashboard: "النتائج", methods: "الطرق", breathing: "التنفس", sleep: "النعاس", references: "المراجع" },
+        hero: { title: "منصة احترافية للصحة النفسية مبنية على مبادئ علم النفس.", subtitle: "قيم الستريس والقلق والاكتئاب والنعاس بسرعة ومن بعد تبع خطة عملية شخصية.", ctaStart: "بدا التيست", ctaMethods: "شوف الطرق" },
+        settings: { title: "تخصيص الواجهة", subtitle: "اختار الثيم والخط اللي مناسب ليك.", theme: "الثيم", dark: "غامق", light: "فاتح", font: "الخط", custom: "خط مخصص", customHint: "كتب عائلة خط (اختياري)" },
+        assessment: { title: "تقييم نفسي ذاتي", subtitle: "استبيان مستوحى من PHQ-9 وGAD-7 وISI وتقنيات تدبير الستريس. كيظهر 13 سؤال عشوائي فكل تيست جديد.", mode: "المود", quick: "سريع", detailed: "مفصل", comparative: "مقارن", submit: "حلل", reset: "عاود" },
+        schemas: { title: "تيست المخططات العاطفية", subtitle: "هاد التيست كيشوف مخططات نفسية كتعاود راسها بحال الخوف من الهجر، الرفض، النقص، والكمالية.", submit: "حلل المخططات ديالي", reset: "تيست جديد", resultTitle: "تحليل المخططات", ethic: "النتيجة غير توجيهية وماشي تشخيص طبي. الاسباب المقترحة غير فرضيات خاصها متابعة مهنية." },
+        dashboard: { title: "لوحة النتائج", aiTitle: "تحليل شخصي", history: "التقدم", reportTitle: "قراءة سريرية مفصلة", reportEthic: "هاد القراءة نفسية للتوجيه فقط وماشي تشخيص طبي." },
+        methods: { title: "طرق التحسن", subtitle: "نهج عملي على طريقة CBT وبلا احكام.", howTitle: "كيفاش تطبقهم عمليا" },
+        breathing: { title: "تنفس موجه 4-4-6", subtitle: "شهيق 4 ثواني، حبس 4 ثواني، زفير 6 ثواني باش يهدى الجهاز العصبي.", start: "بدا", stop: "وقف", ready: "واجد", cycles: "دورة", phases: ["شهيق", "حبس", "زفير"] },
+        sleep: { title: "لائحة النعاس", subtitle: "علم على روتين الليل. حفظ محلي تلقائي.", clear: "مسح", done: "مكمل" },
+        references: { title: "مراجع علمية", subtitle: "المنصة ماشي تشخيص طبي، غير للتوجيه والتوعية." },
+        common: { stress: "الستريس", anxiety: "القلق", depression: "الاكتئاب", sleep: "النعاس", low: "منخفض", moderate: "متوسط", high: "مرتفع", severe: "مرتفع بزاف" },
+        global: { safety: "تنبيه: الى حسّيتي بضيق قوي ولا افكار انتحارية تاصل مباشرة باخصائي ولا بالطوارئ.", disclaimer: "Mind Coach اداة ديال التوجيه والتثقيف وماشي اداة تشخيص طبي." },
+        scale: ["عمري", "مرات مرات", "غالبا", "تقريبا ديما"]
+      }
+    };
+
+    const questionBank = [
+      { id: "s1", dim: "stress", text: { fr: "Je me sens surcharge mentalement.", en: "I feel mentally overloaded.", ar: "اشعر بضغط ذهني زائد.", darija: "كنحس بضغط ذهني زايد." } },
+      { id: "s2", dim: "stress", text: { fr: "Je me detends difficilement.", en: "I struggle to relax.", ar: "اجد صعوبة في الاسترخاء.", darija: "كيصعب عليا نرتاح." } },
+      { id: "s3", dim: "stress", text: { fr: "Mon corps reste tendu (epaules, machoire).", en: "My body stays tense (shoulders, jaw).", ar: "يبقى جسدي متوترا (الكتفان، الفك).", darija: "جسمي كيبقى مشدود (الكتاف والفك)." } },
+      { id: "s4", dim: "stress", text: { fr: "Je me sens irritable a cause de la pression.", en: "I feel irritable due to pressure.", ar: "اشعر بسرعة الانفعال بسبب الضغط.", darija: "كنولي متنرفز بسبب الضغط." } },
+      { id: "s5", dim: "stress", text: { fr: "J'ai l'impression de courir toute la journee.", en: "I feel like I am rushing all day.", ar: "اشعر انني اركض طوال اليوم.", darija: "كنحس راسي كنجرّي طول النهار." } },
+      { id: "s6", dim: "stress", text: { fr: "Je ressens des maux de tete ou tension lies au stress.", en: "I get headaches or tension linked to stress.", ar: "اعاني صداعا او توترا مرتبطا بالضغط.", darija: "كيجيني صداع ولا توتر بسبب الستريس." } },
+      { id: "a1", dim: "anxiety", text: { fr: "Je m'inquiete de maniere excessive.", en: "I worry excessively.", ar: "اشعر بقلق مفرط.", darija: "كنقلق بزاف." } },
+      { id: "a2", dim: "anxiety", text: { fr: "J'ai du mal a controler mon inquietude.", en: "I struggle to control my worries.", ar: "اجد صعوبة في التحكم بالقلق.", darija: "ما كنقدرش نتحكم فالقلق." } },
+      { id: "a3", dim: "anxiety", text: { fr: "Je ressens agitation ou peur soudaine.", en: "I feel restlessness or sudden fear.", ar: "اشعر بتوتر او خوف مفاجئ.", darija: "كنحس بتوتر ولا خوف مفاجئ." } },
+      { id: "a4", dim: "anxiety", text: { fr: "Je sur-analyse les situations futures.", en: "I overthink future situations.", ar: "ابالغ في تحليل المواقف المستقبلية.", darija: "كنفكر بزاف فالمستقبل." } },
+      { id: "a5", dim: "anxiety", text: { fr: "Je ressens des palpitations ou souffle court en stress.", en: "I feel palpitations or short breath under stress.", ar: "اشعر بخفقان او ضيق نفس عند القلق.", darija: "كنحس بالخفقان ولا ضيق النفس ملي كنقلق." } },
+      { id: "a6", dim: "anxiety", text: { fr: "Je redoute souvent que quelque chose de grave arrive.", en: "I often fear that something bad will happen.", ar: "اخشى غالبا حدوث شيء سيء.", darija: "كنخاف غالبا يوقع شي حاجة خايبة." } },
+      { id: "d1", dim: "depression", text: { fr: "Je me sens triste ou vide.", en: "I feel sad or empty.", ar: "اشعر بالحزن او الفراغ.", darija: "كنحس بالحزن ولا الفراغ." } },
+      { id: "d2", dim: "depression", text: { fr: "Je perds motivation ou plaisir.", en: "I lose motivation or pleasure.", ar: "افقد الدافع او المتعة.", darija: "كنفقد الدافع ولا المتعة." } },
+      { id: "d3", dim: "depression", text: { fr: "Je me sens fatigue sans raison claire.", en: "I feel tired without clear reason.", ar: "اشعر بالتعب دون سبب واضح.", darija: "كنحس بالعياء بلا سبب واضح." } },
+      { id: "d4", dim: "depression", text: { fr: "Je me sens sans valeur ou coupable.", en: "I feel worthless or guilty.", ar: "اشعر بعدم القيمة او بالذنب.", darija: "كنحس براسي بلا قيمة ولا بالذنب." } },
+      { id: "d5", dim: "depression", text: { fr: "Je prefere m'isoler des autres.", en: "I prefer to isolate myself from others.", ar: "افضل العزلة عن الاخرين.", darija: "كنفضل نبقى بوحدي وبعيد على الناس." } },
+      { id: "d6", dim: "depression", text: { fr: "Je vois le futur de facon negative.", en: "I see the future negatively.", ar: "ارى المستقبل بشكل سلبي.", darija: "كنشوف المستقبل بطريقة سلبية." } },
+      { id: "sl1", dim: "sleep", text: { fr: "Je mets longtemps a m'endormir.", en: "It takes long to fall asleep.", ar: "احتاج وقتا طويلا للنوم.", darija: "كنحتاج وقت طويل باش ننعس." } },
+      { id: "sl2", dim: "sleep", text: { fr: "Je me reveille plusieurs fois la nuit.", en: "I wake up several times at night.", ar: "استيقظ عدة مرات ليلا.", darija: "كنفيق بزاف فالليل." } },
+      { id: "sl3", dim: "sleep", text: { fr: "Je me leve sans recuperation.", en: "I wake up unrested.", ar: "استيقظ بدون راحة.", darija: "كنفيق بلا راحة." } },
+      { id: "sl4", dim: "sleep", text: { fr: "Mes difficultes de sommeil impactent ma journee.", en: "Sleep problems affect my day.", ar: "مشاكل النوم تؤثر على يومي.", darija: "مشاكل النعاس كتأثر على نهاري." } },
+      { id: "sl5", dim: "sleep", text: { fr: "Je dors avec un esprit trop actif.", en: "I go to bed with an overactive mind.", ar: "اذهب للنوم وذهني مفرط النشاط.", darija: "كنمشي ننعس ومخي باقي خدام بزاف." } },
+      { id: "sl6", dim: "sleep", text: { fr: "Je compense mon manque de sommeil avec cafeine/siestes longues.", en: "I compensate poor sleep with caffeine/long naps.", ar: "اعوض نقص النوم بالكافيين او قيلولات طويلة.", darija: "كنعوض نقص النعاس بكافيين ولا قيلولة طويلة." } }
+    ];
+
+    const schemaBank = [
+      { id: "sc1", dim: "abandon", text: { fr: "J'ai peur que les personnes importantes me quittent.", en: "I fear important people may leave me.", ar: "اخاف ان يتركني الاشخاص المهمون.", darija: "كنخاف الناس المهمين عندي يخلّيوّني." } },
+      { id: "sc2", dim: "abandon", text: { fr: "Je deviens tres anxieux(se) quand quelqu'un prend de la distance.", en: "I become very anxious when someone takes distance.", ar: "اشعر بقلق شديد عندما يبتعد شخص ما.", darija: "كنقلق بزاف ملي شي واحد كيبعد عليا." } },
+      { id: "sc3", dim: "rejection", text: { fr: "Je me sens souvent rejete(e) meme sans preuve claire.", en: "I often feel rejected without clear proof.", ar: "اشعر غالبا بالرفض دون دليل واضح.", darija: "كنحس بالرفض حتى بلا دليل واضح." } },
+      { id: "sc4", dim: "rejection", text: { fr: "Je suppose vite que les autres me jugent negativement.", en: "I quickly assume others judge me negatively.", ar: "افترض بسرعة ان الاخرين يحكمون علي بسلبية.", darija: "كنفترض بسرعة الناس كيشوفوني بنظرة سلبية." } },
+      { id: "sc5", dim: "inferiority", text: { fr: "Je me sens inferieur(e) aux autres dans ma valeur personnelle.", en: "I feel inferior to others in personal worth.", ar: "اشعر ان قيمتي اقل من الاخرين.", darija: "كنحس راسي اقل قيمة من الناس." } },
+      { id: "sc6", dim: "inferiority", text: { fr: "Je me critique durement pour de petites erreurs.", en: "I harshly criticize myself for small mistakes.", ar: "انتقد نفسي بقسوة بسبب اخطاء صغيرة.", darija: "كنقسي على راسي بزاف على اخطاء صغيرة." } },
+      { id: "sc7", dim: "perfectionism", text: { fr: "Je crois que je dois etre parfait(e) pour etre accepte(e).", en: "I feel I must be perfect to be accepted.", ar: "اشعر ان علي ان اكون مثاليا حتى اقبل.", darija: "كنحس خاصني نكون كامل باش يتقبلوني." } },
+      { id: "sc8", dim: "perfectionism", text: { fr: "Je procrastine quand je ne peux pas faire parfaitement.", en: "I procrastinate when I cannot do things perfectly.", ar: "اؤجل المهام عندما لا استطيع تنفيذها بشكل مثالي.", darija: "كنأجل المهام ملي ما نقدرش نديرها كاملة." } },
+      { id: "sc9", dim: "dependence", text: { fr: "J'ai du mal a prendre des decisions seul(e).", en: "I struggle to make decisions alone.", ar: "اجد صعوبة في اتخاذ القرارات وحدي.", darija: "كيصعب عليا ناخذ قرارات بوحدي." } },
+      { id: "sc10", dim: "dependence", text: { fr: "Je cherche constamment reassurance avant d'agir.", en: "I constantly seek reassurance before acting.", ar: "ابحث دائما عن تطمين قبل التصرف.", darija: "ديما كنطلب الطمانينة قبل ما نتصرف." } },
+      { id: "sc11", dim: "mistrust", text: { fr: "Je m'attends a ce que les gens profitent de moi.", en: "I expect people to take advantage of me.", ar: "اتوقع ان يستغلني الناس.", darija: "كنتسنى الناس يستغلوّني." } },
+      { id: "sc12", dim: "mistrust", text: { fr: "J'ai du mal a faire confiance meme en relation stable.", en: "I struggle to trust even in stable relationships.", ar: "اجد صعوبة في الثقة حتى في العلاقات المستقرة.", darija: "كيصعب عليا نثق حتى فالعلاقات المستقرة." } },
+      { id: "sc13", dim: "peoplepleasing", text: { fr: "Je dis oui pour eviter conflit, meme contre moi.", en: "I say yes to avoid conflict, even against myself.", ar: "اقول نعم لتجنب الصراع حتى ضد مصلحتي.", darija: "كنقول نعم باش نهرب من الصداع حتى ضد راسي." } },
+      { id: "sc14", dim: "peoplepleasing", text: { fr: "Je culpabilise quand je pose des limites.", en: "I feel guilty when I set boundaries.", ar: "اشعر بالذنب عندما اضع حدودا.", darija: "كنحس بالذنب ملي كنحط الحدود." } },
+      { id: "sc15", dim: "emotionaldeprivation", text: { fr: "Je ressens souvent que mes besoins affectifs ne sont pas compris.", en: "I often feel my emotional needs are not understood.", ar: "اشعر ان احتياجاتي العاطفية غير مفهومة.", darija: "كنحس الاحتياجات العاطفية ديالي ما مفهومةش." } }
+    ];
+
+    const sleepChecklist = {
+      fr: ["Pas d'ecran 60 min avant coucher", "Pas de cafeine tardive", "Respiration 10 minutes", "Heure de reveil fixe", "Chambre sombre et calme"],
+      en: ["No screens 60 minutes before bed", "No late caffeine", "10 minutes breathing", "Fixed wake-up time", "Dark quiet room"],
+      ar: ["بدون شاشات قبل النوم ب60 دقيقة", "بدون كافيين متاخر", "تنفس 10 دقائق", "وقت استيقاظ ثابت", "غرفة هادئة ومظلمة"],
+      darija: ["بلا شاشات 60 دقيقة قبل النعاس", "بلا كافيين متاخر", "تنفس 10 دقايق", "وقت فياق ثابت", "بيت هادئ ومظلم"]
+    };
+
+    const methodsByLang = {
+      fr: {
+        stress: {
+          title: "Plan stress",
+          intro: "Objectif: faire baisser la charge nerveuse en 7 a 14 jours avec des actions mesurables.",
+          steps: ["Regle des 3 priorites", "Cycle 50/10", "Pause respiration 4-4-6 2 fois/jour", "Marche 20-30 min"],
+          how: ["Chaque matin, ecris seulement 3 taches non-negociables.", "Travaille 50 min puis pause 10 min (sans ecran) et refais 2 cycles minimum.", "A midi et le soir: 5 cycles de respiration 4-4-6.", "Le soir, note ce qui t'a stresse + ce que tu peux deleguer demain.", "Repete ce protocole 6 jours sur 7 pendant 2 semaines."],
+          note: "Si tu restes en mode urgence toute la journee, reduis le nombre d'objectifs avant de chercher plus de performance."
+        },
+        anxiety: {
+          title: "Plan anxiete",
+          intro: "Objectif: diminuer la sur-anticipation et reprendre du controle comportemental.",
+          steps: ["Technique 5-4-3-2-1", "Limiter verification compulsive", "Exposition graduelle", "Journal de pensees"],
+          how: ["Quand l'angoisse monte, applique 5-4-3-2-1 immediatement.", "Fixe 3 horaires max pour verifier telephone/symptomes.", "Choisis 1 situation evitee et expose-toi 5 a 10 min par jour.", "Ecris la pensee anxieuse puis une reponse rationnelle realiste.", "Observe l'evolution apres 10 jours, pas apres 1 jour."],
+          note: "Le but n'est pas de supprimer toute anxiete, mais d'eviter qu'elle decide a ta place."
+        },
+        depression: {
+          title: "Plan depression",
+          intro: "Objectif: recreer l'elan avant meme le retour de motivation.",
+          steps: ["1 action utile/jour", "1 action plaisir/jour", "Regle des 10 minutes", "Contact social quotidien"],
+          how: ["Le matin, choisis une action utile simple (ex: douche, papier admin, rangement 5 min).", "Ajoute une activite plaisir courte (musique, marche, appel).", "Commence toute tache avec la regle des 10 minutes seulement.", "Envoie un message a une personne de confiance chaque jour.", "Coche les actions faites: la regularite compte plus que l'intensite."],
+          note: "Si humeur tres basse + idees noires + perte de fonctionnement, consulte rapidement un professionnel."
+        },
+        sleep: {
+          title: "Plan sommeil",
+          intro: "Objectif: stabiliser ton rythme circadien et ameliorer la recuperation.",
+          steps: ["Heure fixe lever/coucher", "Pas d'ecran avant coucher", "Rituel calme", "Sortir du lit si eveil >20 min"],
+          how: ["Fixe une heure de reveil stable 7/7, meme weekend.", "Coupe cafeine et nicotine au moins 8h avant coucher.", "60 min avant lit: lumiere basse + activite calme (lecture, respiration).", "Si tu restes eveille >20 min, leve-toi puis reviens quand la somnolence revient.", "Suivi minimum 14 nuits pour juger l'efficacite."],
+          note: "Le sommeil s'ameliore par repetition du rythme, pas par force volontaire au moment de dormir."
+        }
+      },
+      en: {
+        stress: { title: "Stress plan", intro: "Goal: reduce nervous system overload with measurable routines.", steps: ["3-priority rule", "50/10 cycle", "4-4-6 breathing twice daily", "20-30 min walk"], how: ["Write only 3 non-negotiable tasks every morning.", "Do at least 2 focus cycles: 50 min work + 10 min break.", "Use 4-4-6 breathing at noon and in the evening.", "At night, list stress triggers and tomorrow delegation.", "Repeat 6 days/week for at least 2 weeks."], note: "If you feel constantly rushed, reduce workload before trying to optimize performance." },
+        anxiety: { title: "Anxiety plan", intro: "Goal: lower over-anticipation and rebuild behavioral control.", steps: ["5-4-3-2-1 grounding", "Limit compulsive checking", "Gradual exposure", "Thought journal"], how: ["Use grounding immediately when anxiety rises.", "Set 3 fixed check windows for phone/symptoms.", "Choose one avoided situation and expose yourself 5-10 min daily.", "Write anxious thought + realistic alternative.", "Review change after 10 days, not after one day."], note: "The goal is not zero anxiety, but preventing anxiety from controlling choices." },
+        depression: { title: "Depression plan", intro: "Goal: rebuild momentum before motivation naturally returns.", steps: ["1 useful action/day", "1 pleasant action/day", "10-minute rule", "Daily social connection"], how: ["Pick one basic useful action each morning.", "Add one short pleasure activity daily.", "Start any task with only 10 minutes.", "Send one message/call to a trusted person daily.", "Track completed actions to reinforce consistency."], note: "If symptoms become severe or disabling, seek professional support quickly." },
+        sleep: { title: "Sleep plan", intro: "Goal: restore circadian rhythm and improve recovery quality.", steps: ["Fixed wake/sleep time", "No screens before bed", "Calm night ritual", "Leave bed if awake >20 min"], how: ["Keep a fixed wake-up time all week.", "Stop caffeine at least 8 hours before bed.", "Create a 60-min low-light wind-down routine.", "If awake >20 minutes, leave bed and return when sleepy.", "Evaluate after at least 14 nights."], note: "Sleep improves through rhythm consistency, not by forcing sleep." }
+      },
+      ar: {
+        stress: { title: "خطة الضغط", intro: "الهدف: خفض الحمل العصبي بخطوات عملية قابلة للقياس.", steps: ["قاعدة 3 اولويات", "دورة 50/10", "تنفس 4-4-6 مرتين يوميا", "مشي 20-30 دقيقة"], how: ["كل صباح اكتب 3 مهام اساسية فقط.", "نفذ دورتين على الاقل: 50 دقيقة عمل + 10 دقائق استراحة.", "طبق تنفس 4-4-6 ظهرا ومساء.", "ليلا اكتب مسببات الضغط وما يمكن تفويضه غدا.", "استمر 6 ايام اسبوعيا لمدة اسبوعين."], note: "اذا كنت في استعجال دائم، خفف الحمل اليومي قبل زيادة الاهداف." },
+        anxiety: { title: "خطة القلق", intro: "الهدف: تقليل القلق الاستباقي واستعادة التحكم السلوكي.", steps: ["تقنية 5-4-3-2-1", "تقليل التحقق القهري", "تعرض تدريجي", "تدوين الافكار"], how: ["عند صعود القلق طبق 5-4-3-2-1 مباشرة.", "حدد 3 اوقات فقط لمراجعة الهاتف او الاعراض.", "اختر موقفا متجنبا وواجهه 5-10 دقائق يوميا.", "اكتب الفكرة المقلقة ثم رد واقعي بديل.", "قيم التحسن بعد 10 ايام وليس بعد يوم واحد."], note: "المطلوب ليس انعدام القلق تماما، بل عدم السماح له بقيادة قراراتك." },
+        depression: { title: "خطة الاكتئاب", intro: "الهدف: اعادة الحركة قبل عودة الدافعية بالكامل.", steps: ["نشاط مفيد يوميا", "نشاط ممتع يوميا", "قاعدة 10 دقائق", "تواصل اجتماعي يومي"], how: ["اختر صباحا نشاطا مفيدا بسيطا.", "اضف نشاطا ممتعا قصيرا يوميا.", "ابدأ اي مهمة بقاعدة 10 دقائق فقط.", "ارسل رسالة او مكالمة قصيرة لشخص موثوق يوميا.", "سجل الانشطة المنجزة لمتابعة الاستمرارية."], note: "اذا اشتدت الاعراض او ظهرت افكار خطيرة، اطلب دعما مهنيا سريعا." },
+        sleep: { title: "خطة النوم", intro: "الهدف: تثبيت الايقاع الحيوي وتحسين جودة التعافي.", steps: ["وقت نوم واستيقاظ ثابت", "بدون شاشة قبل النوم", "روتين هادئ", "اخرج من السرير اذا طال الاستيقاظ"], how: ["ثبت وقت الاستيقاظ يوميا طوال الاسبوع.", "اوقف الكافيين قبل النوم ب8 ساعات على الاقل.", "خصص 60 دقيقة قبل النوم لروتين هادئ واضاءة منخفضة.", "اذا طال الاستيقاظ اكثر من 20 دقيقة غادر السرير مؤقتا.", "قيم النتيجة بعد 14 ليلة على الاقل."], note: "تحسن النوم يحتاج ثباتا في الايقاع اكثر من محاولة النوم بالقوة." }
+      },
+      darija: {
+        stress: { title: "خطة الستريس", intro: "الهدف: تنقص الضغط العصبي بخطوات عملية وواضحة.", steps: ["قاعدة 3 اولويات", "دورة 50/10", "تنفس 4-4-6 جوج مرات فالنهار", "مشي 20-30 دقيقة"], how: ["كل صباح كتب غير 3 مهام ضرورية.", "خدم جوج دورات على الاقل: 50 دقيقة خدمة + 10 دقايق راحة.", "دير تنفس 4-4-6 فالظهر وفالعشية.", "بالليل كتب شنو ضغط عليك وشنو تقدر تفوض لغدا.", "بقا على هاد النظام 6 ايام فالاسبوع لمدة جوج سيمانات."], note: "الى بقيتي ديما مزروب، نقص الحمل قبل ما تزاد اهداف جديدة." },
+        anxiety: { title: "خطة القلق", intro: "الهدف: تهدا التوقع الزايد وترجع التحكم فالسلوك.", steps: ["تقنية 5-4-3-2-1", "نقص التحقق القهري", "تعرض بالتدريج", "دون الافكار"], how: ["ملي كيطلع القلق طبق 5-4-3-2-1 مباشرة.", "حدد 3 اوقات فقط باش تشيكيفي الهاتف ولا الاعراض.", "اختار موقف كتتفاداه وواجهو 5 حتى 10 دقايق كل نهار.", "كتب الفكرة القلقة وزيد قدامها رد واقعي.", "قيم التغيير من بعد 10 ايام ماشي من اول نهار."], note: "الهدف ماشي تحيد القلق كامل، الهدف هو ما يخليكش يسوق قراراتك." },
+        depression: { title: "خطة الاكتئاب", intro: "الهدف: ترجع الحركة قبل ما ترجع الموطيفاسيون بوحدها.", steps: ["نشاط مفيد كل نهار", "نشاط ممتع كل نهار", "قاعدة 10 دقايق", "تواصل اجتماعي يومي"], how: ["الصباح اختار نشاط مفيد بسيط.", "زيد نشاط ممتع قصير كل نهار.", "بدا اي مهمة غير بقاعدة 10 دقايق.", "صيفط مساج ولا دير مكالمة قصيرة لشي واحد كتثق فيه.", "علم على كل خطوة درتي باش تقوي الاستمرار."], note: "الى تزادو الاعراض بزاف ولا نقص الأداء اليومي بشكل قوي، تاصل باخصائي بسرعة." },
+        sleep: { title: "خطة النعاس", intro: "الهدف: تثبت الايقاع البيولوجي وتحسن الراحة فالليل.", steps: ["وقت نوم وفياق ثابت", "بلا شاشة قبل النعاس", "روتين هادئ", "خرج من الفراش الى طال الافاق"], how: ["ثبت وقت الفياق كل نهار حتى فالويكاند.", "وقف الكافيين 8 سوايع قبل النعاس.", "خلي 60 دقيقة قبل النعاس بلا شاشات وبضو خافت.", "الى بقا الافاق اكثر من 20 دقيقة، نوض شوية ورجع ملي تجيك النعاس.", "قيم النتيجة غير من بعد 14 ليلة."], note: "تحسن النعاس كيبدا بالاستمرار فالروتين، ماشي بمحاولة تنعس بالقوة." }
+      }
+    };
+
+    const state = {
+      lang: "fr",
+      currentMethod: "stress",
+      activeQuestions: [],
+      activeSchemaQuestions: [],
+      lastResult: null,
+      breathTimer: null,
+      breathStep: 0,
+      breathCycles: 0
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => [...document.querySelectorAll(s)];
+
+    function getGuestAssessments() {
+      return JSON.parse(localStorage.getItem("mc-assessments") || "[]");
+    }
+
+    function setGuestAssessments(list) {
+      localStorage.setItem("mc-assessments", JSON.stringify(list));
+    }
+
+    function t(path) {
+      return path.split(".").reduce((acc, key) => acc?.[key], i18n[state.lang]);
+    }
+
+    function applyTranslations() {
+      const rtl = state.lang === "ar" || state.lang === "darija";
+      document.documentElement.lang = state.lang === "darija" ? "ar" : state.lang;
+      document.documentElement.dir = rtl ? "rtl" : "ltr";
+
+      $$('[data-i18n]').forEach((el) => {
+        const value = t(el.dataset.i18n);
+        if (value) el.textContent = value;
+      });
+
+      const mode = $("#analysis-mode");
+      mode.options[0].textContent = t("assessment.quick");
+      mode.options[1].textContent = t("assessment.detailed");
+      mode.options[2].textContent = t("assessment.comparative");
+
+      if (!state.activeQuestions.length) buildQuestionSet();
+      renderQuestions();
+      if (!state.activeSchemaQuestions.length) buildSchemaQuestionSet();
+      renderSchemaQuestions();
+      renderMethod();
+      renderSleepChecklist();
+      resetBreathingVisual();
+      if (state.lastResult) {
+        updateResults(state.lastResult.scores, state.lastResult.mode);
+      }
+    }
+
+    function pickRandom(list, count) {
+      const copy = [...list];
+      const out = [];
+      while (copy.length && out.length < count) {
+        const idx = Math.floor(Math.random() * copy.length);
+        out.push(copy.splice(idx, 1)[0]);
+      }
+      return out;
+    }
+
+    function buildQuestionSet() {
+      const dims = ["stress", "anxiety", "depression", "sleep"];
+      const chosen = [];
+      dims.forEach((dim) => {
+        const fromDim = questionBank.filter((q) => q.dim === dim);
+        chosen.push(...pickRandom(fromDim, 3));
+      });
+
+      const remaining = questionBank.filter((q) => !chosen.find((c) => c.id === q.id));
+      chosen.push(...pickRandom(remaining, 1));
+      state.activeQuestions = pickRandom(chosen, chosen.length);
+    }
+
+    function renderQuestions() {
+      const wrap = $("#questions");
+      const current = Object.fromEntries(new FormData($("#assessment-form")).entries());
+      wrap.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const fs = document.createElement("fieldset");
+        fs.className = "q-enter rounded-md border border-white/10 p-4";
+        fs.style.animationDelay = `${idx * 40}ms`;
+        const legend = document.createElement("legend");
+        legend.className = "px-1 text-sm text-slate-200";
+        legend.textContent = `${idx + 1}. ${q.text[state.lang]}`;
+        fs.appendChild(legend);
+        const row = document.createElement("div");
+        row.className = "mt-3 flex flex-wrap gap-2";
+        t("scale").forEach((label, score) => {
+          const checked = current[q.id] === String(score) ? "checked" : "";
+          row.innerHTML += `<label class="cursor-pointer rounded-md border border-white/15 px-3 py-2 text-sm hover:border-white"><input class="mr-2 ltr-only" type="radio" name="${q.id}" value="${score}" required ${checked}>${label}</label>`;
+        });
+        fs.appendChild(row);
+        wrap.appendChild(fs);
+      });
+    }
+
+    function buildSchemaQuestionSet() {
+      state.activeSchemaQuestions = pickRandom(schemaBank, 13);
+    }
+
+    function renderSchemaQuestions() {
+      const wrap = $("#schema-questions");
+      const current = Object.fromEntries(new FormData($("#schema-form")).entries());
+      wrap.innerHTML = "";
+      state.activeSchemaQuestions.forEach((q, idx) => {
+        const fs = document.createElement("fieldset");
+        fs.className = "q-enter rounded-md border border-white/10 p-4";
+        fs.style.animationDelay = `${idx * 35}ms`;
+        const legend = document.createElement("legend");
+        legend.className = "px-1 text-sm text-slate-200";
+        legend.textContent = `${idx + 1}. ${q.text[state.lang]}`;
+        fs.appendChild(legend);
+        const row = document.createElement("div");
+        row.className = "mt-3 flex flex-wrap gap-2";
+        t("scale").forEach((label, score) => {
+          const checked = current[q.id] === String(score) ? "checked" : "";
+          row.innerHTML += `<label class="cursor-pointer rounded-md border border-white/15 px-3 py-2 text-sm hover:border-white"><input class="mr-2 ltr-only" type="radio" name="${q.id}" value="${score}" required ${checked}>${label}</label>`;
+        });
+        fs.appendChild(row);
+        wrap.appendChild(fs);
+      });
+    }
+
+    function schemaAnalysis(rawByDim) {
+      const ordered = Object.entries(rawByDim).sort((a, b) => b[1] - a[1]);
+      const [topDim, topScore] = ordered[0];
+      const level = topScore <= 2 ? "low" : topScore <= 4 ? "moderate" : topScore <= 6 ? "high" : "severe";
+
+      const labels = {
+        fr: {
+          abandon: "Peur d'abandon", rejection: "Schema de rejet", inferiority: "Schema d'inferiorite", perfectionism: "Perfectionnisme rigide", dependence: "Dependance decisionnelle", mistrust: "Mefiance relationnelle", peoplepleasing: "Sur-adaptation", emotionaldeprivation: "Privation emotionnelle"
+        },
+        en: {
+          abandon: "Abandonment fear", rejection: "Rejection schema", inferiority: "Inferiority schema", perfectionism: "Rigid perfectionism", dependence: "Decision dependence", mistrust: "Relational mistrust", peoplepleasing: "People pleasing", emotionaldeprivation: "Emotional deprivation"
+        },
+        ar: {
+          abandon: "خوف الهجر", rejection: "مخطط الرفض", inferiority: "مخطط الدونية", perfectionism: "الكمالية الصارمة", dependence: "اعتماد مفرط في القرار", mistrust: "عدم الثقة العلائقية", peoplepleasing: "ارضاء الاخرين", emotionaldeprivation: "حرمان عاطفي"
+        },
+        darija: {
+          abandon: "الخوف من الهجر", rejection: "مخطط الرفض", inferiority: "مخطط النقص", perfectionism: "الكمالية الصارمة", dependence: "اعتماد زايد فالقرار", mistrust: "نقص الثقة فالعلاقات", peoplepleasing: "ارضاء الناس", emotionaldeprivation: "حرمان عاطفي"
+        }
+      };
+
+      const causes = {
+        fr: {
+          abandon: "Hypothese de cause: experiences d'instabilite affective, separations, ou peur de perdre le lien.",
+          rejection: "Hypothese de cause: critiques repetitives, humiliations, ou rejet social precoce.",
+          inferiority: "Hypothese de cause: comparaison constante, devalorisation, ou messages de non-valeur.",
+          perfectionism: "Hypothese de cause: standards familiaux tres eleves et peur de l'erreur.",
+          dependence: "Hypothese de cause: sur-protection, manque d'autonomie renforcee dans l'enfance.",
+          mistrust: "Hypothese de cause: trahisons relationnelles ou environnement peu securisant.",
+          peoplepleasing: "Hypothese de cause: amour conditionnel recu quand tu plaisais aux autres.",
+          emotionaldeprivation: "Hypothese de cause: besoins affectifs peu reconnus ou peu valides emotionalement."
+        },
+        en: {
+          abandon: "Possible cause: unstable attachment experiences, separation history, or fear of losing connection.",
+          rejection: "Possible cause: repeated criticism, humiliation, or early social rejection.",
+          inferiority: "Possible cause: chronic comparison, devaluation, or low-worth messaging.",
+          perfectionism: "Possible cause: high performance pressure and fear of mistakes.",
+          dependence: "Possible cause: overprotection and low autonomy training.",
+          mistrust: "Possible cause: betrayal history or unsafe relational context.",
+          peoplepleasing: "Possible cause: conditional approval based on pleasing others.",
+          emotionaldeprivation: "Possible cause: emotional needs were rarely recognized or validated."
+        },
+        ar: {
+          abandon: "سبب محتمل: تجارب تعلق غير مستقرة او خبرات انفصال متكررة.",
+          rejection: "سبب محتمل: نقد متكرر او احراج او خبرة رفض مبكرة.",
+          inferiority: "سبب محتمل: مقارنة مستمرة ورسائل تقلل من القيمة الذاتية.",
+          perfectionism: "سبب محتمل: ضغط مرتفع على الاداء وخوف من الخطأ.",
+          dependence: "سبب محتمل: حماية زائدة وضعف تدريب الاستقلالية.",
+          mistrust: "سبب محتمل: خبرات خيانة او بيئة علاقية غير آمنة.",
+          peoplepleasing: "سبب محتمل: قبول مشروط مرتبط بارضاء الاخرين.",
+          emotionaldeprivation: "سبب محتمل: عدم الاعتراف الكافي بالحاجات العاطفية."
+        },
+        darija: {
+          abandon: "سبب محتمل: تجارب تعلق غير مستقرة ولا انفصال متكرر.",
+          rejection: "سبب محتمل: نقد متكرر ولا تجربة رفض بكري.",
+          inferiority: "سبب محتمل: مقارنة دائمة ورسائل كتنقص من القيمة الذاتية.",
+          perfectionism: "سبب محتمل: ضغط كبير على الاداء وخوف من الغلط.",
+          dependence: "سبب محتمل: حماية زايدة وقلة تدريب على الاستقلالية.",
+          mistrust: "سبب محتمل: تجارب خيانة ولا بيئة علاقات ماشي آمنة.",
+          peoplepleasing: "سبب محتمل: قبول مشروط ملي كترضي الاخرين.",
+          emotionaldeprivation: "سبب محتمل: احتياجاتك العاطفية ما كانتش كتتاخذ بجدية."
+        }
+      };
+
+      const plans = {
+        fr: ["Observe les situations qui activent ce schema pendant 7 jours.", "Ecris la pensee automatique puis une reponse alternative plus realiste.", "Fais une petite action opposee au schema (ex: poser limite, demander soutien)."],
+        en: ["Track situations that trigger this schema for 7 days.", "Write the automatic thought and a more balanced response.", "Take one small opposite action (boundary, assertive request, exposure)."],
+        ar: ["راقب المواقف التي تنشط هذا المخطط لمدة 7 ايام.", "اكتب الفكرة التلقائية ثم صياغة بديلة اكثر توازنا.", "نفذ خطوة صغيرة عكس المخطط (حدود، طلب دعم، تعرض تدريجي)."],
+        darija: ["راقب المواقف اللي كتنشط هاد المخطط لمدة 7 ايام.", "كتب الفكرة التلقائية ومن بعدها رد بديل اكثر توازن.", "دير خطوة صغيرة عكس المخطط (حدود، طلب دعم، تعرض تدريجي)."]
+      };
+
+      const deep = {
+        fr: {
+          empathyByLevel: {
+            low: "Ce resultat ne te definit pas. Il montre un schema leger qui peut se corriger avec des habitudes simples.",
+            moderate: "Ton schema est actif dans certaines situations. C'est frequent et ameliorable avec une approche structuree.",
+            high: "Ton schema influence deja plusieurs reactions. Ce n'est pas une faiblesse, c'est un mecanisme appris qui peut changer.",
+            severe: "Le schema semble bien installe. L'objectif n'est pas de te juger, mais de te donner une lecture claire et rassurante."
+          },
+          causeTitle: "Facteurs possibles derriere ce schema",
+          loopTitle: "Comment ce schema se maintient au quotidien",
+          solutionTitle: "Plan detaille pour commencer a en sortir",
+          nowPrefix: "Action immediate (2 minutes)",
+          details: {
+            abandon: { causes: ["Insecurite affective ancienne", "Separations ou relations instables", "Peur intense de perdre le lien"], loop: "La moindre distance est interpretee comme menace, ce qui augmente anxiete et besoin de reassurance.", steps: ["Semaine 1: repere 3 situations qui activent la peur.", "Semaine 2: remplace la pensee catastrophe par une phrase de securite.", "Semaine 3: exprime une demande relationnelle claire et courte."], now: "Respire 4-4-6 pendant 5 cycles puis ecris: 'la distance ne signifie pas toujours abandon'." },
+            rejection: { causes: ["Critiques repetitives", "Humiliations ou rejet social precoce", "Hyper-sensibilite au regard des autres"], loop: "Tu anticipes le rejet, puis tu t'effaces ou evites, ce qui confirme le schema.", steps: ["Note chaque prediction de rejet et verifie les faits.", "Fais une micro-exposition sociale chaque jour.", "Utilise: 'je peux etre imparfait et rester acceptable'."], now: "Ecris une preuve concrete d'acceptation recue aujourd'hui." },
+            inferiority: { causes: ["Comparaison constante", "Messages de devalorisation", "Valeur reliee uniquement a la performance"], loop: "Tu minimises tes forces et grossis tes erreurs, ce qui entretient une image de toi abimee.", steps: ["Chaque soir: 3 elements objectifs de competence.", "Parle-toi comme a un ami en difficulte.", "Fixe des objectifs progressifs, pas absolus."], now: "Note une qualite reelle et un progres recemment fait." },
+            perfectionism: { causes: ["Standards familiaux eleves", "Peur de l'erreur", "Confusion entre valeur personnelle et resultat"], loop: "Tu attends d'etre parfait pour commencer, puis procrastination et culpabilite augmentent.", steps: ["Definis 'suffisamment bien' avant chaque tache.", "Lance une version imparfaite en 10 minutes.", "Mesure la regularite plutot que la perfection."], now: "Choisis une tache reportee et fais 8 minutes maintenant." },
+            dependence: { causes: ["Sur-protection", "Faible entrainement a l'autonomie", "Peur du mauvais choix"], loop: "Tu cherches validation avant action, ce qui empeche l'apprentissage de confiance interne.", steps: ["Prends une mini-decision seul chaque jour.", "Autorise une marge d'erreur normale.", "Augmente progressivement le niveau de decision autonome."], now: "Decide maintenant d'une priorite sans demander d'avis." },
+            mistrust: { causes: ["Experiences de trahison", "Environnement relationnel peu securisant", "Validation emotionnelle insuffisante"], loop: "L'hyper-vigilance protege a court terme mais entretient la distance et confirme la mefiance.", steps: ["Separe danger actuel et souvenir de danger.", "Teste de petites ouvertures avec des personnes fiables.", "Pose des limites nettes au lieu d'un blocage total."], now: "Ecris une limite saine que tu peux formuler calmement aujourd'hui." },
+            peoplepleasing: { causes: ["Amour conditionnel", "Peur du conflit", "Culpabilite a dire non"], loop: "Tu t'adaptes trop, tu t'epuises, puis ressentiment et baisse d'estime de soi augmentent.", steps: ["Commence par un refus poli sur une petite demande.", "Utilise: 'je te reponds apres reflexion'.", "Reserve un temps personnel non-negociable chaque jour."], now: "Prepare une phrase limite simple a utiliser dans les 24h." },
+            emotionaldeprivation: { causes: ["Besoins affectifs peu entendus", "Peu d'ecoute empathique", "Solitude emotionnelle repetee"], loop: "Tu n'exprimes plus tes besoins, donc ils restent insatisfaits et la frustration continue.", steps: ["Nommer clairement le besoin principal.", "Exprimer ce besoin en une phrase directe.", "Investir dans des relations reciproques et securisantes."], now: "Complete: 'en ce moment, j'ai besoin de...' puis partage-la a une personne sure." }
+          }
+        }
+      };
+
+      const fallbackByLang = {
+        fr: {
+          loop: "Ce schema s'active dans des contextes sensibles puis influence interpretation, emotion et comportement.",
+          steps: ["Observe 7 jours sans te juger.", "Remplace une pensee automatique par une version plus nuancee.", "Fais une action opposee petite mais concrete chaque jour."],
+          now: "Prends 2 minutes de respiration lente puis note une phrase de soutien envers toi."
+        },
+        en: {
+          loop: "This schema activates in sensitive contexts and shapes your interpretation, emotion, and behavior.",
+          steps: ["Observe for 7 days without self-judgment.", "Replace one automatic thought with a more balanced one.", "Take one small opposite action daily."],
+          now: "Take 2 minutes of slow breathing and write one supportive sentence to yourself."
+        },
+        ar: {
+          loop: "ينشط هذا المخطط في المواقف الحساسة ثم يؤثر على التفسير والانفعال والسلوك.",
+          steps: ["راقب لمدة 7 ايام دون جلد ذات.", "استبدل فكرة تلقائية واحدة بفكرة اكثر توازنا.", "نفذ خطوة صغيرة عكس النمط كل يوم."],
+          now: "خذ دقيقتين تنفس بطيء ثم اكتب جملة دعم لنفسك."
+        },
+        darija: {
+          loop: "هاد المخطط كينشط فالمواقف الحساسة وكيأثر على التفكير والمشاعر والسلوك.",
+          steps: ["راقب 7 ايام بلا حكم قاسي على راسك.", "بدل فكرة تلقائية وحدة بفكرة اكثر توازن.", "دير كل نهار خطوة صغيرة عكس النمط."],
+          now: "خد جوج دقايق تنفس ببطء وكتب جملة دعم لراسك."
+        }
+      };
+
+      const deepMetaByLang = {
+        fr: deep.fr,
+        en: {
+          empathyByLevel: {
+            low: "This result does not define you. It highlights a mild pattern that can be improved.",
+            moderate: "This schema is active in some contexts and can improve with structured practice.",
+            high: "This schema currently shapes several reactions, but it can be updated step by step.",
+            severe: "This schema appears strongly rooted. The goal is clarity, safety, and progressive change."
+          },
+          causeTitle: "Possible factors behind this pattern",
+          loopTitle: "How this pattern keeps repeating",
+          solutionTitle: "Detailed recovery roadmap",
+          nowPrefix: "Immediate action (2 minutes)"
+        },
+        ar: {
+          empathyByLevel: {
+            low: "هذه النتيجة لا تعرفك بالكامل، بل تشير الى نمط بسيط قابل للتعديل.",
+            moderate: "هذا المخطط نشط في مواقف معينة ويمكن تحسينه بخطة واضحة.",
+            high: "هذا المخطط يؤثر حاليا على عدة ردود فعل، لكنه قابل للتغيير التدريجي.",
+            severe: "هذا المخطط يبدو قويا حاليا، والهدف هو الفهم الواضح وخطة تعاف تدريجية وآمنة."
+          },
+          causeTitle: "عوامل محتملة وراء هذا النمط",
+          loopTitle: "كيف يستمر هذا النمط",
+          solutionTitle: "خارطة تعاف مفصلة",
+          nowPrefix: "خطوة فورية (دقيقتان)"
+        },
+        darija: {
+          empathyByLevel: {
+            low: "هاد النتيجة ما كتعرفكش كاملة، غير كتبيّن نمط خفيف قابل للتبديل.",
+            moderate: "هاد المخطط كينشط فبعض المواقف، ويقدر يتحسن بخطة واضحة.",
+            high: "هاد المخطط دابا كييأثر على ردود فعلك ولكن يقدر يتبدل تدريجيا.",
+            severe: "هاد المخطط باين قوي حاليا، والهدف هو الفهم الواضح وخطة تعاف آمنة بالتدريج."
+          },
+          causeTitle: "عوامل محتملة ورا هاد النمط",
+          loopTitle: "كيفاش كيبقى هاد النمط كيتعاود",
+          solutionTitle: "خريطة تعاف مفصلة",
+          nowPrefix: "خطوة فورية (جوج دقايق)"
+        }
+      };
+
+      const deepPack = deepMetaByLang[state.lang] || deep.fr;
+      const detail = (deepPack.details && deepPack.details[topDim]) || {
+        causes: [causes[state.lang][topDim]],
+        loop: fallbackByLang[state.lang].loop,
+        steps: fallbackByLang[state.lang].steps,
+        now: fallbackByLang[state.lang].now
+      };
+
+      const extraByLang = {
+        fr: {
+          triggersTitle: "Declencheurs les plus frequents",
+          impactTitle: "Impact probable dans la vie quotidienne",
+          monthTitle: "Roadmap 30 jours",
+          comfort: "Tu n'es pas casse(e). Ce schema est une strategie de survie ancienne. Avec repetition et soutien adapte, ton cerveau peut apprendre une nouvelle securite.",
+          byDim: {
+            abandon: { triggers: ["Silence prolongé d'une personne proche", "Retard de reponse a un message", "Changement de ton relationnel"], impact: ["Hyper-vigilance relationnelle", "Besoin fort de reassurance", "Fatigue emotionnelle en fin de journee"], month: ["S1: identifier les declencheurs", "S2: reguler le corps (respiration + ancrage)", "S3: exprimer besoin sans sur-reagir", "S4: consolider avec limites et autonomie"] },
+            rejection: { triggers: ["Critique, meme legere", "Absence de retour social", "Comparaison en groupe"], impact: ["Auto-censure", "Evitement social", "Baisse estime de soi"], month: ["S1: separer faits et interpretations", "S2: micro-expositions sociales", "S3: entrainer assertivite", "S4: stabiliser image de soi"] },
+            inferiority: { triggers: ["Evaluation externe", "Erreur visible", "Reussite des autres"], impact: ["Auto-devalorisation", "Blocage de l'action", "Dependance a la validation"], month: ["S1: journal de preuves de competence", "S2: dialogue interne bienveillant", "S3: objectifs progressifs", "S4: mesurer le progres reel"] },
+            perfectionism: { triggers: ["Deadline importante", "Regard des autres", "Peur de rater"], impact: ["Procrastination", "Surcontrole", "Epuisement"], month: ["S1: definir 'suffisamment bien'", "S2: executer en version 1", "S3: tolerer l'imperfection", "S4: optimiser sans se punir"] },
+            dependence: { triggers: ["Decision sans soutien", "Responsabilite nouvelle", "Incertitude"], impact: ["Hesitation excessive", "Besoin d'avis constant", "Ralentissement personnel"], month: ["S1: petites decisions autonomes", "S2: accepter erreur normale", "S3: decisions de complexite moyenne", "S4: bilan autonomie"] },
+            mistrust: { triggers: ["Ambiguite relationnelle", "Incoherence d'une personne", "Souvenir de trahison"], impact: ["Distance defensive", "Controle relationnel", "Solitude"], month: ["S1: distinguer present/passe", "S2: ouvrir micro-confiance", "S3: poser limites claires", "S4: relation plus reciproque"] },
+            peoplepleasing: { triggers: ["Demande d'autrui", "Peur du conflit", "Culpabilite"], impact: ["Surcharge", "Ressentiment", "Perte de priorites personnelles"], month: ["S1: 1 non poli / jour", "S2: retarder la reponse automatique", "S3: definir limites fixes", "S4: maintenir sans culpabilite"] },
+            emotionaldeprivation: { triggers: ["Moment de vulnerabilite", "Besoin d'ecoute", "Sentiment d'etre ignore"], impact: ["Solitude interne", "Retrait affectif", "Tristesse silencieuse"], month: ["S1: nommer besoin emotionnel", "S2: demander soutien explicitement", "S3: choisir relations soutenantes", "S4: ritualiser la connexion"] }
+          }
+        },
+        en: {
+          triggersTitle: "Most common triggers",
+          impactTitle: "Likely daily impact",
+          monthTitle: "30-day roadmap",
+          comfort: "You are not broken. This schema is an old survival pattern. With repetition and support, your nervous system can learn safer responses.",
+          byDim: {
+            abandon: { triggers: ["Long silence from a close person", "Delayed message reply", "Relational tone shift"], impact: ["Relational hyper-vigilance", "Strong reassurance seeking", "Emotional fatigue"], month: ["W1: identify triggers", "W2: regulate body reactions", "W3: communicate needs calmly", "W4: build autonomy + boundaries"] },
+            rejection: { triggers: ["Mild criticism", "Lack of social feedback", "Group comparison"], impact: ["Self-censorship", "Social avoidance", "Lower self-esteem"], month: ["W1: facts vs interpretation", "W2: social micro-exposure", "W3: assertive communication", "W4: stable self-image"] },
+            inferiority: { triggers: ["External evaluation", "Visible mistakes", "Others' success"], impact: ["Self-devaluation", "Action blockage", "Validation dependence"], month: ["W1: evidence of competence", "W2: self-compassion practice", "W3: progressive goals", "W4: measure real gains"] },
+            perfectionism: { triggers: ["Important deadline", "Social judgment", "Fear of failure"], impact: ["Procrastination", "Overcontrol", "Burnout"], month: ["W1: define 'good enough'", "W2: execute first draft", "W3: tolerate imperfection", "W4: optimize without self-punishment"] },
+            dependence: { triggers: ["Independent decisions", "New responsibility", "Uncertainty"], impact: ["Over-hesitation", "Constant reassurance", "Personal slowdown"], month: ["W1: small autonomous choices", "W2: normalize mistakes", "W3: medium complexity choices", "W4: autonomy review"] },
+            mistrust: { triggers: ["Relational ambiguity", "Inconsistency", "Betrayal memory"], impact: ["Defensive distance", "Control behavior", "Isolation"], month: ["W1: present vs past", "W2: graded trust", "W3: clear boundaries", "W4: reciprocal bonding"] },
+            peoplepleasing: { triggers: ["Requests from others", "Conflict fear", "Guilt"], impact: ["Overload", "Resentment", "Lost personal priorities"], month: ["W1: one polite no/day", "W2: delay auto-yes", "W3: fixed boundaries", "W4: maintain without guilt"] },
+            emotionaldeprivation: { triggers: ["Vulnerable moments", "Need for listening", "Feeling unseen"], impact: ["Inner loneliness", "Emotional withdrawal", "Silent sadness"], month: ["W1: name emotional needs", "W2: ask directly for support", "W3: choose reciprocal relations", "W4: ritualize connection"] }
+          }
+        },
+        ar: {
+          triggersTitle: "المحفزات الاكثر شيوعا",
+          impactTitle: "الاثر المحتمل يوميا",
+          monthTitle: "خارطة 30 يوما",
+          comfort: "انت لست معطوبا. هذا المخطط نمط حماية قديم. مع التكرار والدعم يمكن للجهاز العصبي تعلم استجابة اكثر امانا.",
+          byDim: {}
+        },
+        darija: {
+          triggersTitle: "المحفزات اللي كتوقع غالبا",
+          impactTitle: "الاثر المحتمل فالحياة اليومية",
+          monthTitle: "خارطة 30 يوم",
+          comfort: "راك ماشي خاسر. هاد المخطط غير طريقة قديمة ديال الحماية، وبالتمرين والدعم تقدر تبدلو تدريجيا.",
+          byDim: {}
+        }
+      };
+
+      const extraPack = extraByLang[state.lang] || extraByLang.fr;
+      const fallbackExtra = extraByLang.fr.byDim[topDim];
+      const genericByLang = {
+        ar: {
+          triggers: ["موقف يذكر بخبرة سابقة مؤلمة", "تفسير سريع للتهديد", "ضغط عاطفي مع قلة الراحة"],
+          impact: ["ارتفاع القلق او الانفعال", "قرارات دفاعية او انسحاب", "تعب نفسي في نهاية اليوم"],
+          month: ["الاسبوع 1: مراقبة المحفزات اليومية", "الاسبوع 2: تنظيم جسدي (تنفس وتهدئة)", "الاسبوع 3: تعديل الفكرة التلقائية", "الاسبوع 4: تثبيت السلوك الجديد"]
+        },
+        darija: {
+          triggers: ["موقف كيفكر بتجربة قديمة موجعة", "تفسير سريع بلي كاين تهديد", "ضغط عاطفي مع قلة الراحة"],
+          impact: ["كيطلع القلق ولا التوتر", "قرارات دفاعية ولا انسحاب", "عياء نفسي فآخر النهار"],
+          month: ["السيمانة 1: راقب المحفزات اليومية", "السيمانة 2: نظم الجسد بالتنفس والتهدئة", "السيمانة 3: بدل الفكرة التلقائية", "السيمانة 4: ثبت السلوك الجديد"]
+        }
+      };
+
+      const dimExtra = (extraPack.byDim && extraPack.byDim[topDim]) || genericByLang[state.lang] || fallbackExtra;
+
+      const topThree = ordered.slice(0, 3).map(([dim, val]) => ({
+        dim,
+        label: labels[state.lang][dim],
+        value: val,
+        level: val <= 2 ? "low" : val <= 4 ? "moderate" : val <= 6 ? "high" : "severe"
+      }));
+
+      const advancedByLang = {
+        fr: {
+          profile: `Lecture globale: ton fonctionnement actuel montre un schema principal (${labels.fr[topDim]}) qui influence les emotions, les pensees automatiques et les comportements relationnels. Le niveau ${level === "low" ? "faible" : level === "moderate" ? "modere" : level === "high" ? "eleve" : "tres eleve"} suggere ${level === "severe" ? "un schema fortement active qui merite un accompagnement structure" : "un schema modifiable avec une pratique reguliere"}.`,
+          top3Title: "Top 3 schemas actifs",
+          recoTitle: "Recommandations professionnelles",
+          recos: level === "severe"
+            ? ["Prioriser un suivi psychologique individuel (schema therapy ou CBT).", "Eviter les auto-diagnostics rigides: l'objectif est la flexibilite psychologique.", "Reevaluer ce test toutes les 2 semaines pour suivre la baisse d'activation."]
+            : ["Pratique quotidienne 15-20 min (journal + respiration + action opposee).", "Choisir un seul schema prioritaire pendant 2 semaines.", "Repasser le test apres 10-14 jours pour mesurer l'evolution."]
+        },
+        en: {
+          profile: `Global reading: your current profile shows a dominant schema (${labels.en[topDim]}) shaping emotional reactions, automatic thoughts, and relational behavior. The ${level} level suggests ${level === "severe" ? "a strongly activated pattern that benefits from structured support" : "a changeable pattern with consistent practice"}.`,
+          top3Title: "Top 3 active schemas",
+          recoTitle: "Professional recommendations",
+          recos: level === "severe"
+            ? ["Consider individual therapy (schema therapy or CBT).", "Avoid rigid self-labeling; focus on psychological flexibility.", "Repeat this test every 2 weeks to monitor activation change."]
+            : ["Practice 15-20 min daily (journal + breathing + opposite action).", "Focus on one priority schema for 2 weeks.", "Retake the test after 10-14 days to track change."]
+        },
+        ar: {
+          profile: `القراءة العامة: يظهر الملف الحالي مخططا رئيسيا (${labels.ar[topDim]}) يؤثر على الانفعال والتفكير التلقائي والسلوك العلائقي. المستوى ${level === "low" ? "منخفض" : level === "moderate" ? "متوسط" : level === "high" ? "مرتفع" : "مرتفع جدا"} يشير الى ${level === "severe" ? "نشاط قوي يحتاج خطة متابعة اكثر تنظيما" : "نمط قابل للتعديل عبر الاستمرارية"}.`,
+          top3Title: "اكثر 3 مخططات نشاطا",
+          recoTitle: "توصيات مهنية",
+          recos: level === "severe"
+            ? ["يفضل بدء متابعة نفسية فردية (Schema Therapy او CBT).", "تجنب الحكم القاسي على الذات وركز على المرونة النفسية.", "اعد الاختبار كل اسبوعين لمتابعة الانخفاض." ]
+            : ["مارس 15-20 دقيقة يوميا (كتابة + تنفس + سلوك معاكس).", "ركز على مخطط واحد اولوية لمدة اسبوعين.", "اعد الاختبار بعد 10-14 يوما لقياس التغير."]
+        },
+        darija: {
+          profile: `القراءة العامة: البروفايل الحالي كيبين مخطط رئيسي (${labels.darija[topDim]}) كييأثر على المشاعر والتفكير التلقائي والسلوك مع الناس. المستوى ${level === "low" ? "منخفض" : level === "moderate" ? "متوسط" : level === "high" ? "مرتفع" : "مرتفع بزاف"} كيعني ${level === "severe" ? "النمط مفعّل بقوة وخاص متابعة منظمة" : "النمط يقدر يتبدل مع الاستمرارية"}.`,
+          top3Title: "اكتر 3 مخططات نشاطا",
+          recoTitle: "توصيات مهنية",
+          recos: level === "severe"
+            ? ["يفضل تبدا متابعة نفسية فردية (Schema Therapy ولا CBT).", "بلا حكم قاسي على راسك وركز على المرونة النفسية.", "عاود هاد التيست كل جوج سيمانات باش تراقب التحسن."]
+            : ["دير 15-20 دقيقة يوميا (كتابة + تنفس + سلوك معاكس).", "ركز على مخطط واحد اساسي لمدة جوج سيمانات.", "عاود التيست من بعد 10-14 يوم باش تقيس التغيير."]
+        }
+      };
+
+      const adv = advancedByLang[state.lang] || advancedByLang.fr;
+
+      return {
+        topDim,
+        topLabel: labels[state.lang][topDim],
+        level,
+        empathy: deepPack.empathyByLevel[level],
+        causeTitle: deepPack.causeTitle,
+        loopTitle: deepPack.loopTitle,
+        solutionTitle: deepPack.solutionTitle,
+        nowAction: `${deepPack.nowPrefix}: ${detail.now}`,
+        cause: causes[state.lang][topDim],
+        causeList: detail.causes,
+        loop: detail.loop,
+        deepSteps: detail.steps,
+        triggersTitle: extraPack.triggersTitle,
+        impactTitle: extraPack.impactTitle,
+        monthTitle: extraPack.monthTitle,
+        comfort: extraPack.comfort,
+        profile: adv.profile,
+        top3Title: adv.top3Title,
+        recoTitle: adv.recoTitle,
+        recos: adv.recos,
+        topThree,
+        triggers: dimExtra.triggers,
+        impact: dimExtra.impact,
+        monthPlan: dimExtra.month,
+        plan: plans[state.lang],
+        ordered
+      };
+    }
+
+    function renderSchemaResults(analysis) {
+      const schemaLabels = {
+        fr: { abandon: "Peur d'abandon", rejection: "Schema de rejet", inferiority: "Schema d'inferiorite", perfectionism: "Perfectionnisme rigide", dependence: "Dependance decisionnelle", mistrust: "Mefiance relationnelle", peoplepleasing: "Sur-adaptation", emotionaldeprivation: "Privation emotionnelle" },
+        en: { abandon: "Abandonment fear", rejection: "Rejection schema", inferiority: "Inferiority schema", perfectionism: "Rigid perfectionism", dependence: "Decision dependence", mistrust: "Relational mistrust", peoplepleasing: "People pleasing", emotionaldeprivation: "Emotional deprivation" },
+        ar: { abandon: "خوف الهجر", rejection: "مخطط الرفض", inferiority: "مخطط الدونية", perfectionism: "الكمالية الصارمة", dependence: "اعتماد مفرط", mistrust: "عدم الثقة", peoplepleasing: "ارضاء الاخرين", emotionaldeprivation: "حرمان عاطفي" },
+        darija: { abandon: "الخوف من الهجر", rejection: "مخطط الرفض", inferiority: "مخطط النقص", perfectionism: "الكمالية الصارمة", dependence: "اعتماد زايد", mistrust: "نقص الثقة", peoplepleasing: "ارضاء الناس", emotionaldeprivation: "حرمان عاطفي" }
+      };
+      const titlePrefix = state.lang === "en" ? "Dominant schema" : state.lang === "ar" ? "المخطط الغالب" : state.lang === "darija" ? "المخطط الغالب" : "Schema dominant";
+      $("#schema-empathy").textContent = analysis.empathy;
+      $("#schema-summary").textContent = `${titlePrefix}: ${analysis.topLabel} (${t(`common.${analysis.level}`)}).`;
+      $("#schema-profile").textContent = analysis.profile;
+      $("#schema-top3-title").textContent = analysis.top3Title;
+      $("#schema-top3").innerHTML = analysis.topThree.map((item, idx) => {
+        const badgeTone = item.level === "severe" ? "border-rose-300/40 text-rose-100" : item.level === "high" ? "border-orange-300/40 text-orange-100" : item.level === "moderate" ? "border-yellow-300/40 text-yellow-100" : "border-emerald-300/40 text-emerald-100";
+        return `<div class="rounded-md border border-white/10 bg-slate-950/70 p-3"><p class="text-xs text-slate-400">#${idx + 1}</p><p class="mt-1 font-medium">${item.label}</p><p class="mt-2 inline-block rounded-full border px-2 py-0.5 text-xs ${badgeTone}">${t(`common.${item.level}`)}</p><p class="mt-2 text-xs text-slate-400">${item.value}/9</p></div>`;
+      }).join("");
+      $("#schema-cause").textContent = analysis.cause;
+      $("#schema-cause-title").textContent = analysis.causeTitle;
+      $("#schema-cause-list").innerHTML = analysis.causeList.map((c) => `<li>${c}</li>`).join("");
+      $("#schema-loop-title").textContent = analysis.loopTitle;
+      $("#schema-loop").textContent = analysis.loop;
+      $("#schema-solution-title").textContent = analysis.solutionTitle;
+      $("#schema-solution-list").innerHTML = analysis.deepSteps.map((s) => `<li>${s}</li>`).join("");
+      $("#schema-now-action").textContent = analysis.nowAction;
+      $("#schema-triggers-title").textContent = analysis.triggersTitle;
+      $("#schema-triggers").innerHTML = analysis.triggers.map((x) => `<li>${x}</li>`).join("");
+      $("#schema-impact-title").textContent = analysis.impactTitle;
+      $("#schema-impact").innerHTML = analysis.impact.map((x) => `<li>${x}</li>`).join("");
+      $("#schema-month-title").textContent = analysis.monthTitle;
+      $("#schema-month-plan").innerHTML = analysis.monthPlan.map((x) => `<li>${x}</li>`).join("");
+      $("#schema-reco-title").textContent = analysis.recoTitle;
+      $("#schema-reco").innerHTML = analysis.recos.map((x) => `<li>${x}</li>`).join("");
+      $("#schema-comfort").textContent = analysis.comfort;
+      $("#schema-plan").innerHTML = analysis.plan.map((p) => `<li>${p}</li>`).join("");
+      $("#schema-bars").innerHTML = analysis.ordered.map(([key, val]) => {
+        const w = Math.min(100, Math.round((val / 9) * 100));
+        return `<div><div class="mb-1 flex justify-between text-sm"><span>${schemaLabels[state.lang][key]}</span><span>${val}/9</span></div><div class="h-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-cyan-400" style="width:${w}%"></div></div></div>`;
+      }).join("");
+      $("#schema-results").classList.remove("hidden");
+    }
+
+    function normalize(raw, max, target) {
+      return Math.round((raw / max) * target);
+    }
+
+    function severity(type, score) {
+      if (type === "depression") return score < 5 ? "low" : score < 10 ? "moderate" : score < 15 ? "high" : "severe";
+      if (type === "anxiety") return score < 5 ? "low" : score < 10 ? "moderate" : score < 15 ? "high" : "severe";
+      if (type === "sleep") return score < 8 ? "low" : score < 15 ? "moderate" : score < 22 ? "high" : "severe";
+      return score < 6 ? "low" : score < 12 ? "moderate" : score < 18 ? "high" : "severe";
+    }
+
+    function aiAnalysis(scores, mode) {
+      const dimOrder = ["stress", "anxiety", "depression", "sleep"];
+      const ranked = dimOrder.map((d) => ({ d, v: scores[d].score })).sort((a, b) => b.v - a.v);
+      const top = ranked[0].d;
+      const lv = severity(top, scores[top].score);
+      const base = {
+        fr: `Priorite dominante: ${t(`common.${top}`)} (${t(`common.${lv}`)}). ${mode === "quick" ? "Commence petit mais regulier." : "Ton profil suggere une intervention progressive et structuree."}`,
+        en: `Main priority: ${t(`common.${top}`)} (${t(`common.${lv}`)}). ${mode === "quick" ? "Start small but consistent." : "Your profile suggests a progressive and structured intervention."}`,
+        ar: `الاولوية الرئيسية: ${t(`common.${top}`)} (${t(`common.${lv}`)}). ${mode === "quick" ? "ابدأ بخطوات صغيرة وثابتة." : "الملف يشير الى تدخل تدريجي ومنظم."}`,
+        darija: `الاولوية الرئيسية: ${t(`common.${top}`)} (${t(`common.${lv}`)}). ${mode === "quick" ? "بدا بخطوات صغيرة وباستمرار." : "البروفايل كيبين بلي خاص تدخل تدريجي ومنظم."}`
+      };
+
+      const plans = {
+        stress: ["2 cycles 50/10 chaque jour", "Respiration 4-4-6 matin/soir", "Limiter multitache", "Marche 20 min"],
+        anxiety: ["Respiration 4-4-6, 3 fois/jour", "Technique 5-4-3-2-1", "Reduire verification compulsive", "Exposition graduelle courte"],
+        depression: ["1 action utile/jour", "1 action plaisir/jour", "Contact social court", "Rituel matinal fixe"],
+        sleep: ["Heure de reveil fixe", "No screen 60 min", "Relaxation 10 min", "Sortir du lit si eveil >20 min"]
+      };
+      return { summary: base[state.lang], plan: plans[top], top, level: lv, ranked };
+    }
+
+    function buildClinicalReport(scores, mode, analysis) {
+      const top = analysis.top;
+      const level = analysis.level;
+      const langPack = {
+        fr: {
+          priority: `Axe principal observe: ${t(`common.${top}`)} (${t(`common.${level}`)}).`,
+          impression: mode === "quick" ? "Impression rapide: un profil reactif mais modulable avec routines simples." : "Impression detaillee: on observe un schema emotionnel coherent qui merite une intervention progressive.",
+          explain: mode === "comparative" ? "Comparaison: le profil doit etre interprete avec tes mesures precedentes pour verifier la direction de progression." : "Interpretation: les scores indiquent une charge psychologique reelle mais pouvant s'ameliorer avec regularite, sommeil et regulation emotionnelle.",
+          markers: {
+            stress: ["Surcharge cognitive et tension corporelle frequente", "Impact probable sur concentration et irritabilite", "Priorite: alleger la charge quotidienne"],
+            anxiety: ["Hyper-anticipation et inquietude recurrente", "Risque d'evitement comportemental", "Priorite: respiration + exposition graduee"],
+            depression: ["Baisse d'energie et retrait motivationnel", "Ralentissement des activites utiles", "Priorite: activation comportementale structuree"],
+            sleep: ["Desynchronisation du cycle veille-sommeil", "Fatigue diurne probable", "Priorite: stabiliser horaires + hygiene du sommeil"]
+          }
+        },
+        en: {
+          priority: `Observed main axis: ${t(`common.${top}`)} (${t(`common.${level}`)}).`,
+          impression: mode === "quick" ? "Quick impression: a reactive profile that can improve with simple routines." : "Detailed impression: this profile shows a coherent emotional pattern requiring progressive intervention.",
+          explain: mode === "comparative" ? "Comparison note: interpret this profile against your previous entries to confirm improvement direction." : "Interpretation: the scores suggest a meaningful psychological burden that can improve through consistency, sleep regulation, and emotional skills.",
+          markers: {
+            stress: ["Frequent cognitive overload and body tension", "Likely impact on focus and irritability", "Priority: reduce daily load"],
+            anxiety: ["Persistent hyper-anticipation and worry", "Possible avoidance behavior risk", "Priority: breathing + gradual exposure"],
+            depression: ["Lower energy and motivational withdrawal", "Reduced meaningful activity", "Priority: structured behavioral activation"],
+            sleep: ["Sleep-wake rhythm dysregulation", "Likely daytime fatigue", "Priority: stabilize schedule + sleep hygiene"]
+          }
+        },
+        ar: {
+          priority: `المحور الرئيسي الملحوظ: ${t(`common.${top}`)} (${t(`common.${level}`)}).`,
+          impression: mode === "quick" ? "انطباع سريع: ملف تفاعلي قابل للتحسن عبر روتين بسيط." : "انطباع مفصل: النمط العاطفي متماسك ويحتاج تدخلا تدريجيا.",
+          explain: mode === "comparative" ? "ملاحظة مقارنة: يفضل قراءة هذا الملف مع النتائج السابقة لمعرفة اتجاه التحسن." : "تفسير: الدرجات تشير الى حمل نفسي واضح يمكن تحسينه بالاستمرارية وتنظيم النوم ومهارات التنظيم العاطفي.",
+          markers: {
+            stress: ["ضغط معرفي وتوتر جسدي متكرر", "تاثير محتمل على التركيز والانفعال", "الاولوية: تخفيف الحمل اليومي"],
+            anxiety: ["توقع مفرط وقلق مستمر", "خطر الميل للتجنب", "الاولوية: تنفس + تعرض تدريجي"],
+            depression: ["انخفاض الطاقة وتراجع الدافعية", "نقص في الانشطة المفيدة", "الاولوية: تفعيل سلوكي منظم"],
+            sleep: ["اختلال ايقاع النوم واليقظة", "احتمال تعب نهاري", "الاولوية: تثبيت المواعيد + نظافة النوم"]
+          }
+        },
+        darija: {
+          priority: `المحور الرئيسي الملحوظ: ${t(`common.${top}`)} (${t(`common.${level}`)}).`,
+          impression: mode === "quick" ? "انطباع سريع: هاد البروفايل تفاعلي ويقدر يتحسن بروتين بسيط." : "انطباع مفصل: النمط العاطفي باين بشكل متماسك وخاصو تدخل تدريجي.",
+          explain: mode === "comparative" ? "ملاحظة مقارنة: حسن تقرا هاد النتيجة مع النتائج السابقة باش تشوف اتجاه التحسن." : "التفسير: النقط كيبينو حمل نفسي واضح ولكن ممكن يتحسن بالاستمرار وتنظيم النعاس ومهارات ضبط المشاعر.",
+          markers: {
+            stress: ["ضغط ذهني وتوتر جسدي متكرر", "ممكن ياثر على التركيز والعصبية", "الاولوية: تخفيف الحمل اليومي"],
+            anxiety: ["توقع زايد وقلق مستمر", "كاين خطر ديال التجنب", "الاولوية: التنفس + التعرض بالتدريج"],
+            depression: ["هبوط فالطاقة وتراجع فالدافعية", "نقص فالانشطة المفيدة", "الاولوية: تفعيل سلوكي منظم"],
+            sleep: ["اختلال فايقاع النعاس والفياق", "احتمال عياء فالنهار", "الاولوية: تثبيت المواقيت + نظافة النعاس"]
+          }
+        }
+      };
+      const pack = langPack[state.lang];
+
+      const deepNarrative = {
+        fr: {
+          stress: {
+            why: "Ton profil ressemble a une surcharge chronique: ton systeme nerveux reste en mode alerte meme hors urgence.",
+            causes: "Ce schema apparait souvent apres une longue periode de pression, multitache, manque de recuperation, ou responsabilites elevees sans pause reelle.",
+            how: "Quand le stress devient habituel, le corps garde tension, la concentration baisse, et l'irritabilite augmente."
+          },
+          anxiety: {
+            why: "Ton profil montre une hyper-anticipation: l'esprit essaie de tout controler pour eviter un danger futur.",
+            causes: "Ce mode est frequemment lie a des experiences d'incertitude, des episodes d'insecurite emotionnelle, ou une habitude de sur-analyse.",
+            how: "Le cerveau confond possibilite et menace reelle, ce qui nourrit inquietude, verification et evitement."
+          },
+          depression: {
+            why: "Ton profil indique un ralentissement psychique: baisse d'energie, de motivation et de plaisir.",
+            causes: "Ce schema se renforce apres epuisement, pertes, stress prolonge, auto-critique repetee, ou isolement progressif.",
+            how: "Moins d'action utile entraine moins de satisfaction, ce qui entretient tristesse et inertie."
+          },
+          sleep: {
+            why: "Ton profil sommeil suggere un cycle veille-sommeil desorganise avec recuperation incomplete.",
+            causes: "Les causes frequentes sont surcharge mentale du soir, ecrans tardifs, horaires irreguliers, cafeine tardive, et anxiete nocturne.",
+            how: "Quand le rythme est casse, la fatigue de jour augmente et l'endormissement devient encore plus difficile la nuit suivante."
+          },
+          level: {
+            low: "Le niveau actuel est faible: intervention legere mais precoce recommande.",
+            moderate: "Le niveau est modere: intervention reguliere necessaire pour eviter chronicisation.",
+            high: "Le niveau est eleve: priorite clinique fonctionnelle sur les 2 prochaines semaines.",
+            severe: "Le niveau est tres eleve: accompagnement professionnel recommande rapidement."
+          },
+          compare: "En mode comparatif, lis surtout la tendance dans le temps: amelioration stable, stagnation, ou aggravation."
+        },
+        en: {
+          stress: { why: "Your profile suggests chronic overload with persistent nervous-system activation.", causes: "This often develops after prolonged pressure, multitasking, poor recovery, and high responsibility without true breaks.", how: "When stress becomes baseline, body tension rises, focus drops, and irritability increases." },
+          anxiety: { why: "Your profile reflects hyper-anticipation: the mind over-controls to prevent future threat.", causes: "Common drivers include prolonged uncertainty, emotional insecurity, and habitual overthinking.", how: "The brain treats possibility as immediate danger, which fuels worry, checking, and avoidance." },
+          depression: { why: "Your profile indicates emotional slowing: lower energy, drive, and pleasure.", causes: "This pattern is reinforced by burnout, unresolved loss, self-criticism, and progressive isolation.", how: "Reduced meaningful action lowers reinforcement, which deepens sadness and inertia." },
+          sleep: { why: "Your sleep profile suggests disrupted rhythm and incomplete recovery.", causes: "Frequent causes include late cognitive activation, screen exposure, irregular timing, late caffeine, and night anxiety.", how: "Once rhythm is disrupted, daytime fatigue increases and the next night becomes harder." },
+          level: { low: "Current level is low: light preventive intervention is recommended.", moderate: "Current level is moderate: regular intervention is needed.", high: "Current level is high: prioritize structured intervention in the next 2 weeks.", severe: "Current level is very high: professional support is strongly recommended soon." },
+          compare: "In comparative mode, focus on trajectory over time: stable improvement, stagnation, or worsening."
+        },
+        ar: {
+          stress: { why: "الملف يشير الى حمل ضاغط مزمن مع بقاء الجهاز العصبي في حالة استنفار.", causes: "يظهر ذلك غالبا بعد ضغط طويل وتعدد مهام مع قلة راحة حقيقية ومسؤوليات مرتفعة.", how: "عندما يصبح التوتر هو الحالة الافتراضية تزداد شدات الجسد ويضعف التركيز ويعلو الانفعال." },
+          anxiety: { why: "الملف يعكس فرط توقع: العقل يحاول التحكم في كل شيء لتجنب خطر مستقبلي.", causes: "يرتبط ذلك عادة بعدم اليقين الطويل او نقص الامان العاطفي او عادة التفكير الزائد.", how: "الدماغ يتعامل مع الاحتمال كأنه تهديد حقيقي فيزيد القلق والتجنب." },
+          depression: { why: "الملف يدل على تباطؤ نفسي: انخفاض طاقة ودافعية ومتعة.", causes: "يتعزز هذا النمط بعد ارهاق ممتد او خسائر او نقد ذاتي متكرر او عزلة.", how: "كلما قل الفعل المفيد قل الاحساس بالمكافاة فتبقى الحلقة دائرة." },
+          sleep: { why: "ملف النوم يشير الى اضطراب ايقاع النوم واليقظة وضعف التعافي الليلي.", causes: "من الاسباب المتكررة: تنشيط ذهني ليلي، شاشات متاخرة، مواعيد غير ثابتة، كافيين متاخر، قلق ليلي.", how: "اضطراب ليلة واحدة قد يغذي ارهاق النهار ثم يصعّب النوم في الليلة التالية." },
+          level: { low: "المستوى منخفض: يفضل تدخل وقائي مبكر.", moderate: "المستوى متوسط: يحتاج تدخلا منتظما لتفادي التفاقم.", high: "المستوى مرتفع: اعط الاولوية لخطة علاجية سلوكية خلال اسبوعين.", severe: "المستوى مرتفع جدا: يوصى بدعم مهني قريب." },
+          compare: "في الوضع المقارن ركز على الاتجاه عبر الوقت: تحسن ثابت، ثبات، او تدهور."
+        },
+        darija: {
+          stress: { why: "البروفايل كيبين ضغط مزمن والجهاز العصبي باقي فحالة انذار.", causes: "هادشي كيوقع غالبا من بعد مدة طويلة ديال الضغط وتعدد المهام بلا راحة حقيقية.", how: "ملي الستريس كيولي عادي، كيزيد التوتر الجسدي وكيطيح التركيز وكتطلع العصبية." },
+          anxiety: { why: "البروفايل كيعكس فرط التوقع: العقل باغي يتحكم فكلشي باش يتفادى الخطر.", causes: "كيكون غالبا مرتبط بعدم اليقين لفترة طويلة ولا نقص الامان العاطفي ولا التفكير الزايد.", how: "المخ كيتعامل مع الاحتمال بحال خطر حقيقي، وهادشي كيزيد القلق والتجنب." },
+          depression: { why: "البروفايل كيبين تباطؤ نفسي: نقص فالطاقة والدافعية والمتعة.", causes: "هاد النمط كيقوى من بعد ارهاق طويل ولا خسارات ولا نقد ذاتي متكرر ولا عزلة.", how: "كلما نقص الفعل المفيد كلما نقص الاحساس بالنتيجة، وكتبقى الحلقة دابزة." },
+          sleep: { why: "بروفايل النعاس كيبين خلل فايقاع النعاس والفياق مع راحة ناقصة.", causes: "من الاسباب المتكررة: مخ خدام بالليل، شاشات متاخرة، مواقيت ماشي ثابتة، كافيين متاخر، قلق ليلي.", how: "ليلة خايبة كتزيد عياء النهار، ومن بعد كتصعب ليلة جديدة مزيانة." },
+          level: { low: "المستوى منخفض: تدخل وقائي خفيف كافي حاليا.", moderate: "المستوى متوسط: خاص ممارسة منتظمة باش ما يزيدش.", high: "المستوى مرتفع: خاص اولوية لخطة منظمة فالاسبوعين الجايين.", severe: "المستوى مرتفع بزاف: من الاحسن دعم مهني فاقرب وقت." },
+          compare: "فالمود المقارن ركز على الاتجاه مع الوقت: تحسن، ركود، ولا تراجع."
+        }
+      };
+
+      const deep = deepNarrative[state.lang][top];
+      const fullExplain = `${deep.why} ${deep.causes} ${deep.how} ${deepNarrative[state.lang].level[level]} ${mode === "comparative" ? deepNarrative[state.lang].compare : ""}`.trim();
+
+      return {
+        priority: pack.priority,
+        impression: pack.impression,
+        explain: fullExplain,
+        markers: pack.markers[top]
+      };
+    }
+
+    function renderClinicalReport(report, level) {
+      const badge = $("#report-risk-badge");
+      badge.textContent = `${state.lang === "en" ? "Risk" : state.lang === "ar" ? "مستوى" : state.lang === "darija" ? "المستوى" : "Niveau"}: ${t(`common.${level}`)}`;
+      badge.className = "rounded-full border px-2 py-1 text-xs " + (
+        level === "severe" ? "border-rose-300/50 bg-rose-500/20 text-rose-100" :
+        level === "high" ? "border-orange-300/50 bg-orange-500/20 text-orange-100" :
+        level === "moderate" ? "border-yellow-300/50 bg-yellow-500/20 text-yellow-100" :
+        "border-emerald-300/50 bg-emerald-500/20 text-emerald-100"
+      );
+      $("#report-priority").textContent = report.priority;
+      $("#report-impression").textContent = report.impression;
+      $("#report-explain").textContent = report.explain;
+      $("#report-markers").innerHTML = report.markers.map((m) => `<li>${m}</li>`).join("");
+    }
+
+    function saveAssessment(payload) {
+      const list = getGuestAssessments();
+      list.push(payload);
+      setGuestAssessments(list);
+    }
+
+    function renderHistory() {
+      const box = $("#history-chart");
+      box.innerHTML = "";
+      const list = getGuestAssessments();
+      if (!list.length) {
+        box.innerHTML = `<p class="text-sm text-slate-400">${state.lang === "en" ? "No saved history yet." : state.lang === "ar" ? "لا يوجد سجل محفوظ بعد." : state.lang === "darija" ? "ما كاين حتى سجل محفوظ دابا." : "Aucun historique enregistre pour le moment."}</p>`;
+        return;
+      }
+      const recent = list.slice(-6);
+      recent.forEach((item, i) => {
+        const value = Math.min(100, Math.round((item.global / 25) * 100));
+        box.innerHTML += `<div><div class="mb-1 flex justify-between text-xs text-slate-300"><span>#${i + 1}</span><span>${item.global}/25</span></div><div class="h-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-cyan-400" style="width:${value}%"></div></div></div>`;
+      });
+    }
+
+    function updateResults(scores, mode) {
+      const bars = $("#score-bars");
+      bars.innerHTML = "";
+      const order = ["stress", "anxiety", "depression", "sleep"];
+      order.forEach((key) => {
+        const item = scores[key];
+        const sev = t(`common.${item.level}`);
+        const width = Math.min(100, Math.round((item.score / item.max) * 100));
+        bars.innerHTML += `<div><div class="mb-1 flex justify-between text-sm"><span>${t(`common.${key}`)}</span><span>${item.score}/${item.max} (${sev})</span></div><div class="h-2 rounded-full bg-white/10"><div class="h-2 rounded-full bg-cyan-400" style="width:${width}%"></div></div></div>`;
+      });
+
+      const ai = aiAnalysis(scores, mode);
+      const report = buildClinicalReport(scores, mode, ai);
+      $("#result-summary").textContent = ai.summary;
+      $("#ai-insight").textContent = mode === "comparative" && getGuestAssessments().length > 1
+        ? `${ai.summary} ${(state.lang === "en" ? "Compared with your previous entry, focus on consistency over intensity." : state.lang === "ar" ? "مقارنة بادخالك السابق، ركز على الاستمرارية اكثر من الشدة." : state.lang === "darija" ? "مقارنة مع الادخال السابق، ركز على الاستمرار اكثر من الشدة." : "Compare a ton entree precedente, mise sur la regularite plus que l'intensite.")}`
+        : ai.summary;
+      $("#action-plan").innerHTML = ai.plan.map((s) => `<li>${s}</li>`).join("");
+      renderClinicalReport(report, ai.level);
+      renderHistory();
+    }
+
+    function handleAssessmentSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const raw = { stress: 0, anxiety: 0, depression: 0, sleep: 0 };
+      state.activeQuestions.forEach((q) => raw[q.dim] += Number(fd.get(q.id) || 0));
+
+      const scores = {
+        stress: { score: normalize(raw.stress, 12, 24), max: 24 },
+        anxiety: { score: normalize(raw.anxiety, 12, 21), max: 21 },
+        depression: { score: normalize(raw.depression, 12, 27), max: 27 },
+        sleep: { score: normalize(raw.sleep, 12, 28), max: 28 }
+      };
+      Object.keys(scores).forEach((k) => scores[k].level = severity(k, scores[k].score));
+
+      const global = Math.round((scores.stress.score / 24 + scores.anxiety.score / 21 + scores.depression.score / 27 + scores.sleep.score / 28) * 6.25);
+      const mode = $("#analysis-mode").value;
+      updateResults(scores, mode);
+      state.lastResult = { scores, mode };
+      saveAssessment({ id: crypto.randomUUID(), date: new Date().toISOString(), scores, global, mode });
+    }
+
+    function renderMethod() {
+      const block = methodsByLang[state.lang][state.currentMethod];
+      $("#method-title").textContent = block.title;
+      $("#method-intro").textContent = block.intro;
+      $("#method-steps").innerHTML = block.steps.map((s) => `<li>${s}</li>`).join("");
+      $("#method-how").innerHTML = block.how.map((s) => `<li>${s}</li>`).join("");
+      $("#method-note").textContent = block.note;
+      $$(".method-tab").forEach((btn) => {
+        const on = btn.dataset.key === state.currentMethod;
+        btn.classList.toggle("bg-cyan-400", on);
+        btn.classList.toggle("text-slate-950", on);
+      });
+    }
+
+    function resetBreathingVisual() {
+      $("#breath-phase").textContent = t("breathing.ready");
+      $("#breath-count").textContent = `${state.breathCycles} ${t("breathing.cycles")}`;
+    }
+
+    function breathingLoop() {
+      const phases = t("breathing.phases");
+      const pattern = [{ d: 4000, ex: true }, { d: 4000, ex: true }, { d: 6000, ex: false }];
+      const phase = pattern[state.breathStep];
+      $("#breath-phase").textContent = phases[state.breathStep];
+      $("#breath-orb").classList.toggle("expand", phase.ex);
+
+      state.breathTimer = setTimeout(() => {
+        if (state.breathStep === 2) {
+          state.breathCycles += 1;
+          $("#breath-count").textContent = `${state.breathCycles} ${t("breathing.cycles")}`;
+          localStorage.setItem("mc-breath-sessions", String(Number(localStorage.getItem("mc-breath-sessions") || "0") + 1));
+        }
+        state.breathStep = (state.breathStep + 1) % 3;
+        breathingLoop();
+      }, phase.d);
+    }
+
+    function renderSleepChecklist() {
+      const list = $("#sleep-list");
+      const items = sleepChecklist[state.lang];
+      const saved = JSON.parse(localStorage.getItem("mc-sleep-guest") || "[]");
+      list.innerHTML = "";
+      items.forEach((item, i) => {
+        list.innerHTML += `<li class="flex items-center gap-3"><input id="sl-${i}" type="checkbox" class="h-4 w-4 accent-cyan-300" ${saved[i] ? "checked" : ""}><label for="sl-${i}">${item}</label></li>`;
+      });
+
+      list.querySelectorAll("input").forEach((input) => {
+        input.addEventListener("change", () => {
+          const stateList = [...list.querySelectorAll("input")].map((i) => i.checked);
+          localStorage.setItem("mc-sleep-guest", JSON.stringify(stateList));
+          updateSleepProgress();
+        });
+      });
+      updateSleepProgress();
+    }
+
+    function updateSleepProgress() {
+      const checks = [...$("#sleep-list").querySelectorAll("input")];
+      const done = checks.filter((x) => x.checked).length;
+      $("#sleep-progress").textContent = `${done} / ${checks.length} ${t("sleep.done")}`;
+    }
+
+    function handleSchemaSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const rawByDim = {};
+      state.activeSchemaQuestions.forEach((q) => {
+        rawByDim[q.dim] = (rawByDim[q.dim] || 0) + Number(fd.get(q.id) || 0);
+      });
+      const analysis = schemaAnalysis(rawByDim);
+      renderSchemaResults(analysis);
+    }
+
+    function initEvents() {
+      $("#menu-btn").addEventListener("click", () => $("#top-nav").classList.toggle("hidden"));
+      $("#lang-select").addEventListener("change", (e) => { state.lang = e.target.value; applyTranslations(); });
+      $("#assessment-form").addEventListener("submit", handleAssessmentSubmit);
+      $("#reset-assessment").addEventListener("click", () => { $("#assessment-form").reset(); buildQuestionSet(); renderQuestions(); });
+      $("#schema-form").addEventListener("submit", handleSchemaSubmit);
+      $("#schema-reset").addEventListener("click", () => {
+        $("#schema-form").reset();
+        buildSchemaQuestionSet();
+        renderSchemaQuestions();
+        $("#schema-results").classList.add("hidden");
+      });
+      $$(".method-tab").forEach((btn) => btn.addEventListener("click", () => { state.currentMethod = btn.dataset.key; renderMethod(); }));
+
+      $("#theme-select").addEventListener("change", (e) => {
+        const theme = e.target.value;
+        document.body.classList.toggle("theme-light", theme === "light");
+        localStorage.setItem("mc-theme", theme);
+      });
+
+      $("#font-select").addEventListener("change", (e) => {
+        const font = e.target.value;
+        document.body.classList.remove("font-system", "font-manrope", "font-inter", "font-poppins", "font-lato", "font-nunito", "font-rubik", "font-source3", "font-ibmplex", "font-serif", "font-mono");
+        if (font !== "custom") {
+          document.body.classList.add(`font-${font}`);
+          document.body.style.fontFamily = "";
+        } else {
+          const custom = $("#custom-font").value.trim();
+          if (custom) document.body.style.fontFamily = custom;
+        }
+        localStorage.setItem("mc-font", font);
+      });
+
+      $("#custom-font").addEventListener("change", (e) => {
+        const custom = e.target.value.trim();
+        localStorage.setItem("mc-font-custom", custom);
+        if ($("#font-select").value === "custom") {
+          document.body.style.fontFamily = custom || "";
+        }
+      });
+
+      $("#start-breath").addEventListener("click", () => { if (!state.breathTimer) breathingLoop(); });
+      $("#stop-breath").addEventListener("click", () => { clearTimeout(state.breathTimer); state.breathTimer = null; state.breathStep = 0; state.breathCycles = 0; $("#breath-orb").classList.remove("expand"); resetBreathingVisual(); });
+
+      $("#clear-sleep").addEventListener("click", () => {
+        localStorage.removeItem("mc-sleep-guest");
+        renderSleepChecklist();
+      });
+    }
+
+    function loadPreferences() {
+      const theme = localStorage.getItem("mc-theme") || "dark";
+      const font = localStorage.getItem("mc-font") || "manrope";
+      const custom = localStorage.getItem("mc-font-custom") || "";
+      $("#theme-select").value = theme;
+      $("#font-select").value = font;
+      $("#custom-font").value = custom;
+      document.body.classList.toggle("theme-light", theme === "light");
+      document.body.classList.remove("font-system", "font-manrope", "font-inter", "font-poppins", "font-lato", "font-nunito", "font-rubik", "font-source3", "font-ibmplex", "font-serif", "font-mono");
+      if (font !== "custom") {
+        document.body.classList.add(`font-${font}`);
+        document.body.style.fontFamily = "";
+      } else {
+        document.body.style.fontFamily = custom;
+      }
+    }
+
+    function initReveal() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("show"); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      $$(".fade-up").forEach((el) => obs.observe(el));
+    }
+
+    initEvents();
+    loadPreferences();
+    applyTranslations();
+    initReveal();
+    renderHistory();
+  </script>
+</body>
+</html>
